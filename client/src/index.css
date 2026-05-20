@@ -7,3 +7,33 @@
 body {
   font-family: Arial, sans-serif;
 }
+
+nav {
+  background-color: black;
+  color: white;
+  padding: 15px;
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin-top: 10px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+main {
+  min-height: 80vh;
+  padding: 20px;
+}
+
+footer {
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
