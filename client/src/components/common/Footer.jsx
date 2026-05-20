@@ -2,7 +2,7 @@ function Footer() {
   return (
     <footer className="footer">
 
-      <h3>AstraSafe</h3>
+      <h2>AstraSafe</h2>
 
       <p>
         AI Powered Public Safety Platform

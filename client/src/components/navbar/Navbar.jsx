@@ -5,7 +5,7 @@ function Navbar() {
     <nav className="navbar">
 
       <div className="logo">
-        <h2>AstraSafe</h2>
+        AstraSafe
       </div>
 
       <ul className="nav-links">
