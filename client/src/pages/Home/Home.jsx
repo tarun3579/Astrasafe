@@ -1,7 +1,11 @@
+import Hero from "../../components/home/Hero";
+import Features from "../../components/home/Features";
+
 function Home() {
   return (
     <div>
-      <h1>Home Page</h1>
+      <Hero />
+      <Features />
     </div>
   );
 }

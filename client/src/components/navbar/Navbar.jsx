@@ -2,10 +2,14 @@ import { Link } from "react-router-dom";
 
 function Navbar() {
   return (
-    <nav>
-      <h2>AstraSafe</h2>
+    <nav className="navbar">
 
-      <ul>
+      <div className="logo">
+        <h2>AstraSafe</h2>
+      </div>
+
+      <ul className="nav-links">
+
         <li>
           <Link to="/">Home</Link>
         </li>
@@ -21,7 +25,9 @@ function Navbar() {
         <li>
           <Link to="/dashboard">Dashboard</Link>
         </li>
+
       </ul>
+
     </nav>
   );
 }
