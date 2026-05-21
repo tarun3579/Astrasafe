@@ -1,7 +1,125 @@
+import { useState } from "react";
+
 function Login() {
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  function handleChange(event) {
+
+    const { name, value } = event.target;
+
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    console.log(formData);
+  }
+
   return (
-    <div>
-      <h1>Login Page</h1>
+
+    <div className="auth-container">
+
+      {/* LEFT SIDE */}
+
+      <div className="auth-image-section">
+
+        <div className="auth-left-content">
+
+          <h1>
+            Astra<span>Safe</span>
+          </h1>
+
+          <h2>
+            Smart AI Protection System
+          </h2>
+
+          <p>
+            Empowering communities with
+            real-time intelligence,
+            instant alerts,
+            and AI-driven protection
+            for a safer tomorrow.
+          </p>
+
+          <div className="auth-features">
+
+            <div className="feature-item">
+              Real-Time Protection
+            </div>
+
+            <div className="feature-item">
+              Instant Alerts
+            </div>
+
+            <div className="feature-item">
+              AI Threat Detection
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* RIGHT SIDE */}
+
+      <div className="auth-form-section">
+
+        <form
+          className="modern-auth-form"
+          onSubmit={handleSubmit}
+        >
+
+          <h2>Secure Login</h2>
+
+          <p className="auth-subtitle">
+            Access your safety dashboard
+          </p>
+
+          <div className="input-group">
+
+            <label>Email Address</label>
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter email"
+              value={formData.email}
+              onChange={handleChange}
+            />
+
+          </div>
+
+          <div className="input-group">
+
+            <label>Password</label>
+
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter password"
+              value={formData.password}
+              onChange={handleChange}
+            />
+
+          </div>
+
+          <button className="auth-btn">
+            Login
+          </button>
+
+        </form>
+
+      </div>
+
     </div>
   );
 }
