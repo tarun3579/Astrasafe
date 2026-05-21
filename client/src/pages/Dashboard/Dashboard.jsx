@@ -1,6 +1,12 @@
+import { useState } from "react";
+import { createSOS } from "../../api/emergencyApi";
 import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
+
+import SOSButton from "../../components/safety/SOSButton";
+
+import SOSModal from "../../components/safety/SOSModal";
 
 function Dashboard() {
 
@@ -8,12 +14,34 @@ function Dashboard() {
 
   const navigate = useNavigate();
 
+  const [showSOS, setShowSOS] =
+    useState(false);
+
   function handleLogout() {
 
     logout();
 
     navigate("/login");
   }
+
+  async function activateSOS() {
+
+  try {
+
+    const data =
+      await createSOS();
+
+    alert(data.message);
+
+    setShowSOS(false);
+
+  } catch (error) {
+
+    alert("SOS failed");
+
+  }
+
+}
 
   return (
 
@@ -57,6 +85,20 @@ function Dashboard() {
         </button>
 
       </div>
+
+      {/* FLOATING SOS */}
+
+      <SOSButton
+        onClick={() => setShowSOS(true)}
+      />
+
+      {/* MODAL */}
+
+      <SOSModal
+        show={showSOS}
+        onClose={() => setShowSOS(false)}
+        onConfirm={activateSOS}
+      />
 
     </div>
   );
