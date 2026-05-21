@@ -3,6 +3,7 @@ import cors from "cors";
 import userRoutes from "./routes/userRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import emergencyRoutes from "./routes/emergencyRoutes.js";
+import contactRoutes from "./routes/contactRoutes.js";
 const app = express();
 
 app.use(cors());
@@ -15,9 +16,8 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/users", userRoutes);
 
-app.use(
-  "/api/emergency",
-  emergencyRoutes
-);
+app.use("/api/emergency", emergencyRoutes);
+
+app.use("/api/contacts", contactRoutes);
 
 export default app;

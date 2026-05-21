@@ -1,34 +1,33 @@
 import { Link } from "react-router-dom";
-
 import { useAuth } from "../../context/AuthContext";
 
 function Navbar() {
-
   const { user, logout } = useAuth();
 
   return (
-
     <nav className="navbar">
-
       <div className="logo">
         AstraSafe
       </div>
 
       <ul className="nav-links">
-
         <li>
           <Link to="/">Home</Link>
         </li>
 
         {/* IF USER LOGGED IN */}
-
         {user ? (
-
           <>
-
             <li>
               <Link to="/dashboard">
                 Dashboard
+              </Link>
+            </li>
+
+           
+            <li>
+              <Link to="/contacts">
+                Contacts
               </Link>
             </li>
 
@@ -39,20 +38,15 @@ function Navbar() {
             </li>
 
             <li>
-
               <button
                 className="nav-btn"
                 onClick={logout}
               >
                 Logout
               </button>
-
             </li>
-
           </>
-
         ) : (
-
           <>
             <li>
               <Link to="/login">
@@ -66,11 +60,8 @@ function Navbar() {
               </Link>
             </li>
           </>
-
         )}
-
       </ul>
-
     </nav>
   );
 }

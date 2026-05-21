@@ -6,7 +6,7 @@ import Home from "../pages/Home/Home";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import Dashboard from "../pages/Dashboard/Dashboard";
-
+import Contacts from "../pages/Contacts/Contacts";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -34,7 +34,16 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/contacts"
+            element={
+              <ProtectedRoute>
+                <Contacts />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
+
       </MainLayout>
     </BrowserRouter>
   );
