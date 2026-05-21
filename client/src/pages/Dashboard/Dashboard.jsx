@@ -1,38 +1,64 @@
+import { useNavigate } from "react-router-dom";
+
 import { useAuth } from "../../context/AuthContext";
 
 function Dashboard() {
 
   const { user, logout } = useAuth();
 
+  const navigate = useNavigate();
+
+  function handleLogout() {
+
+    logout();
+
+    navigate("/login");
+  }
+
   return (
 
-    <div
-      style={{
-        padding: "40px",
-      }}
-    >
+    <div className="dashboard-page">
 
-      <h1>
-        Welcome, {user?.fullName}
-      </h1>
+      <div className="dashboard-card">
 
-      <p>
-        AstraSafe Secure Dashboard
-      </p>
+        <h1>
+          Welcome, {user?.fullName}
+        </h1>
 
-      <button
-        className="auth-btn"
-        onClick={logout}
-        style={{
-          maxWidth: "200px",
-          marginTop: "20px",
-        }}
-      >
-        Logout
-      </button>
+        <p>
+          AstraSafe AI Protection Dashboard
+        </p>
+
+        <div className="dashboard-grid">
+
+          <div className="dashboard-box">
+            Emergency SOS
+          </div>
+
+          <div className="dashboard-box">
+            Live Tracking
+          </div>
+
+          <div className="dashboard-box">
+            AI Threat Detection
+          </div>
+
+          <div className="dashboard-box">
+            Safety Analytics
+          </div>
+
+        </div>
+
+        <button
+          className="auth-btn"
+          onClick={handleLogout}
+        >
+          Logout
+        </button>
+
+      </div>
 
     </div>
-
   );
 }
 
