@@ -1,12 +1,18 @@
 import { useState } from "react";
+import { loginUser } from "../../api/authApi";
 
+import { useAuth } from "../../context/AuthContext";
+
+import { useNavigate } from "react-router-dom";
 function Login() {
 
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+const { login } = useAuth();
 
+const navigate = useNavigate();
   function handleChange(event) {
 
     const { name, value } = event.target;
@@ -17,11 +23,31 @@ function Login() {
     });
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  async function handleSubmit(event) {
 
-    console.log(formData);
+  event.preventDefault();
+
+  try {
+
+    const data =
+      await loginUser(formData);
+
+    login(data);
+
+    alert("Login successful");
+
+    navigate("/dashboard");
+
+  } catch (error) {
+
+    alert(
+      error.response?.data?.message ||
+      "Login failed"
+    );
+
   }
+
+}
 
   return (
 

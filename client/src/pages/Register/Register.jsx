@@ -1,5 +1,9 @@
 import { useState } from "react";
+import { registerUser } from "../../api/authApi";
 
+import { useAuth } from "../../context/AuthContext";
+
+import { useNavigate } from "react-router-dom";
 function Register() {
 
   const [formData, setFormData] = useState({
@@ -8,6 +12,9 @@ function Register() {
     mobile: "",
     password: "",
   });
+  const { login } = useAuth();
+
+const navigate = useNavigate();
 
   function handleChange(event) {
 
@@ -19,11 +26,31 @@ function Register() {
     });
   }
 
-  function handleSubmit(event) {
-    event.preventDefault();
+  async function handleSubmit(event) {
 
-    console.log(formData);
+  event.preventDefault();
+
+  try {
+
+    const data =
+      await registerUser(formData);
+
+    login(data);
+
+    alert("Registration successful");
+
+    navigate("/dashboard");
+
+  } catch (error) {
+
+    alert(
+      error.response?.data?.message ||
+      "Registration failed"
+    );
+
   }
+
+}
 
   return (
 
