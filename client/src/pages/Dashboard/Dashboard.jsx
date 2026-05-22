@@ -7,6 +7,8 @@ import { useAuth } from "../../context/AuthContext";
 import SOSButton from "../../components/safety/SOSButton";
 
 import SOSModal from "../../components/safety/SOSModal";
+import { useEffect, } from "react";
+import { saveLocation, } from "../../api/locationApi";
 
 function Dashboard() {
 
@@ -16,7 +18,8 @@ function Dashboard() {
 
   const [showSOS, setShowSOS] =
     useState(false);
-
+  const [location, setLocation] =
+    useState(null);
   function handleLogout() {
 
     logout();
@@ -26,23 +29,61 @@ function Dashboard() {
 
   async function activateSOS() {
 
-  try {
+    try {
 
-    const data =
-      await createSOS();
+      const data =
+        await createSOS();
 
-    alert(data.message);
+      alert(data.message);
 
-    setShowSOS(false);
+      setShowSOS(false);
 
-  } catch (error) {
+    } catch (error) {
 
-    alert("SOS failed");
+      alert("SOS failed");
+
+    }
+
+  }
+useEffect(() => {
+
+  if (navigator.geolocation) {
+
+    navigator.geolocation.getCurrentPosition(
+
+      async (position) => {
+
+        const latitude =
+          position.coords.latitude;
+
+        const longitude =
+          position.coords.longitude;
+
+        setLocation({
+          latitude,
+          longitude,
+        });
+
+        try {
+
+          await saveLocation({
+            latitude,
+            longitude,
+          });
+
+        } catch (error) {
+
+          console.log(error);
+
+        }
+
+      }
+
+    );
 
   }
 
-}
-
+}, []);
   return (
 
     <div className="dashboard-page">
@@ -74,7 +115,32 @@ function Dashboard() {
           <div className="dashboard-box">
             Safety Analytics
           </div>
+          <div className="dashboard-box">
 
+            <h3>Live Location</h3>
+
+            {location ? (
+
+              <p>
+
+                Lat:
+                {location.latitude.toFixed(4)}
+
+                <br />
+
+                Long:
+                {location.longitude.toFixed(4)}
+
+              </p>
+
+            ) : (
+
+              <p>Fetching location...</p>
+
+            )}
+
+          </div>
+                
         </div>
 
         <button
