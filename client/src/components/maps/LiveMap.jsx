@@ -32,7 +32,7 @@ function LiveMap({ location }) {
         location.longitude,
       ]}
 
-      zoom={15}
+      zoom={17}
 
       scrollWheelZoom={true}
 

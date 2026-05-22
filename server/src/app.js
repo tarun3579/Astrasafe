@@ -5,6 +5,7 @@ import authRoutes from "./routes/authRoutes.js";
 import emergencyRoutes from "./routes/emergencyRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import locationRoutes from "./routes/locationRoutes.js";
+import journeyRoutes from "./routes/journeyRoutes.js";
 const app = express();
 
 app.use(cors());
@@ -21,5 +22,5 @@ app.use("/api/emergency", emergencyRoutes);
 app.use("/api/contacts", contactRoutes);
 
 app.use("/api/location", locationRoutes);
-
+app.use("/api/journey",journeyRoutes);
 export default app;
