@@ -24,13 +24,17 @@ function Navbar() {
               </Link>
             </li>
 
-           
+
             <li>
               <Link to="/contacts">
                 Contacts
               </Link>
             </li>
-
+            <li>
+              <Link to="/journeys">
+                Journeys
+              </Link>
+            </li>
             <li>
               <Link to="/profile">
                 Profile

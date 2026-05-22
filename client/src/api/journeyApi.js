@@ -62,3 +62,13 @@ export const stopJourney =
 
     return response.data;
 };
+/* GET JOURNEYS */
+
+export const getJourneys =
+  async () => {
+
+    const response =
+      await API.get("/journey");
+
+    return response.data;
+};

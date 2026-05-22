@@ -8,6 +8,7 @@ import {
   startJourney,
   updateJourney,
   stopJourney,
+  getJourneys,
 
 } from "../controllers/journeyController.js";
 
@@ -35,6 +36,14 @@ router.put(
   "/:id/stop",
   protect,
   stopJourney
+);
+
+/* GET JOURNEYS */
+
+router.get(
+  "/",
+  protect,
+  getJourneys
 );
 
 export default router;

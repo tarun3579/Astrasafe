@@ -130,3 +130,30 @@ export const stopJourney =
     }
 
 };
+/* GET MY JOURNEYS */
+
+export const getJourneys =
+  async (req, res) => {
+
+    try {
+
+      const journeys =
+        await Journey.find({
+
+          user: req.user._id,
+
+        }).sort({ createdAt: -1 });
+
+      res.status(200).json(
+        journeys
+      );
+
+    } catch (error) {
+
+      res.status(500).json({
+        message: error.message,
+      });
+
+    }
+
+};
