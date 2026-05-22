@@ -695,3 +695,27 @@ main {
 
   line-height: 1.7;
 }
+/* MAP */
+
+.map-section {
+
+  margin-top: 50px;
+}
+
+.map-section h2 {
+
+  margin-bottom: 20px;
+}
+
+.live-map {
+
+  height: 500px;
+
+  width: 100%;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid #1e293b;
+}

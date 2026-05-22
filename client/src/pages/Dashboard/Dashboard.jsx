@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createSOS } from "../../api/emergencyApi";
 import { useNavigate } from "react-router-dom";
-
+import LiveMap from "../../components/maps/LiveMap";
 import { useAuth } from "../../context/AuthContext";
 
 import SOSButton from "../../components/safety/SOSButton";
@@ -45,45 +45,45 @@ function Dashboard() {
     }
 
   }
-useEffect(() => {
+  useEffect(() => {
 
-  if (navigator.geolocation) {
+    if (navigator.geolocation) {
 
-    navigator.geolocation.getCurrentPosition(
+      navigator.geolocation.getCurrentPosition(
 
-      async (position) => {
+        async (position) => {
 
-        const latitude =
-          position.coords.latitude;
+          const latitude =
+            position.coords.latitude;
 
-        const longitude =
-          position.coords.longitude;
+          const longitude =
+            position.coords.longitude;
 
-        setLocation({
-          latitude,
-          longitude,
-        });
-
-        try {
-
-          await saveLocation({
+          setLocation({
             latitude,
             longitude,
           });
 
-        } catch (error) {
+          try {
 
-          console.log(error);
+            await saveLocation({
+              latitude,
+              longitude,
+            });
+
+          } catch (error) {
+
+            console.log(error);
+
+          }
 
         }
 
-      }
+      );
 
-    );
+    }
 
-  }
-
-}, []);
+  }, []);
   return (
 
     <div className="dashboard-page">
@@ -140,7 +140,14 @@ useEffect(() => {
             )}
 
           </div>
-                
+          <div className="map-section">
+
+            <h2>Live Safety Tracking</h2>
+
+            <LiveMap location={location} />
+
+          </div>
+
         </div>
 
         <button
