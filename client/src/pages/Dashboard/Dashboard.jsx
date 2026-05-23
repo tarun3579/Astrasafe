@@ -36,6 +36,9 @@ from "../../components/safety/SOSButton";
 import SOSModal
 from "../../components/safety/SOSModal";
 
+import VoiceMonitor
+from "../../components/ai/VoiceMonitor";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -340,7 +343,7 @@ function Dashboard() {
             </h3>
 
             <p>
-              Monitoring surroundings 🧠
+              Voice monitoring active 🧠
             </p>
 
           </div>
@@ -476,6 +479,14 @@ function Dashboard() {
           <LiveMap
             location={location}
           />
+
+        </div>
+
+        {/* AI VOICE MONITOR */}
+
+        <div className="voice-section">
+
+          <VoiceMonitor />
 
         </div>
 
