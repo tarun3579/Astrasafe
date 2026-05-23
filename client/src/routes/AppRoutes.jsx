@@ -44,13 +44,13 @@ function AppRoutes() {
             }
           />
           <Route
-  path="/journeys"
-  element={
-    <ProtectedRoute>
-      <JourneyHistory />
-    </ProtectedRoute>
-  }
-/>
+            path="/journeys"
+            element={
+              <ProtectedRoute>
+                <JourneyHistory />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
 
       </MainLayout>

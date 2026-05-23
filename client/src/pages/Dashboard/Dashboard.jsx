@@ -16,13 +16,25 @@ import {
 
 } from "../../api/journeyApi";
 
+import {
+
+  getSafetyScore,
+
+} from "../../utils/safetyUtils";
+
+import dangerZones
+from "../../data/dangerZones";
+
 import socket from "../../socket";
 
-import LiveMap from "../../components/maps/LiveMap";
+import LiveMap
+from "../../components/maps/LiveMap";
 
-import SOSButton from "../../components/safety/SOSButton";
+import SOSButton
+from "../../components/safety/SOSButton";
 
-import SOSModal from "../../components/safety/SOSModal";
+import SOSModal
+from "../../components/safety/SOSModal";
 
 function Dashboard() {
 
@@ -30,19 +42,27 @@ function Dashboard() {
 
   const navigate = useNavigate();
 
+  /* STATES */
+
   const [showSOS, setShowSOS] =
     useState(false);
 
   const [location, setLocation] =
     useState(null);
 
-  /* JOURNEY STATES */
-
   const [journeyId, setJourneyId] =
     useState(null);
 
   const [isJourneyActive, setIsJourneyActive] =
     useState(false);
+
+  /* SAFETY SCORE */
+
+  const safetyScore =
+    getSafetyScore(
+      location,
+      dangerZones
+    );
 
   /* LOGOUT */
 
@@ -107,9 +127,9 @@ function Dashboard() {
 
       await stopJourney(journeyId);
 
-      setIsJourneyActive(false);
-
       setJourneyId(null);
+
+      setIsJourneyActive(false);
 
       alert("Journey ended");
 
@@ -128,6 +148,7 @@ function Dashboard() {
     if (navigator.geolocation) {
 
       const watchId =
+
         navigator.geolocation.watchPosition(
 
           async (position) => {
@@ -139,11 +160,13 @@ function Dashboard() {
               position.coords.longitude;
 
             const newLocation = {
+
               latitude,
               longitude,
+
             };
 
-            /* UPDATE STATE */
+            /* UPDATE UI */
 
             setLocation(newLocation);
 
@@ -154,9 +177,9 @@ function Dashboard() {
               newLocation
             );
 
-            /* SAVE LOCATION */
-
             try {
+
+              /* SAVE LOCATION */
 
               await saveLocation(
                 newLocation
@@ -170,8 +193,10 @@ function Dashboard() {
               ) {
 
                 await updateJourney(
+
                   journeyId,
                   newLocation
+
                 );
 
               }
@@ -208,17 +233,20 @@ function Dashboard() {
 
   }, [isJourneyActive, journeyId]);
 
-  /* RECEIVE LIVE LOCATION */
+  /* RECEIVE REALTIME LOCATION */
 
   useEffect(() => {
 
     socket.on(
+
       "receive-location",
+
       (data) => {
 
         setLocation(data);
 
       }
+
     );
 
     return () => {
@@ -236,7 +264,9 @@ function Dashboard() {
       <div className="dashboard-card">
 
         <h1>
-          Welcome, {user?.fullName}
+          Welcome,
+          {" "}
+          {user?.fullName}
         </h1>
 
         <p>
@@ -273,27 +303,69 @@ function Dashboard() {
 
         <div className="dashboard-grid">
 
+          {/* SOS */}
+
           <div className="dashboard-box">
-            Emergency SOS
+
+            <h3>
+              Emergency SOS
+            </h3>
+
+            <p>
+              Emergency response ready 🚨
+            </p>
+
           </div>
 
+          {/* TRACKING */}
+
           <div className="dashboard-box">
-            Live Tracking
+
+            <h3>
+              Live Tracking
+            </h3>
+
+            <p>
+              GPS tracking active 📡
+            </p>
+
           </div>
 
+          {/* AI */}
+
           <div className="dashboard-box">
-            AI Threat Detection
+
+            <h3>
+              AI Threat Detection
+            </h3>
+
+            <p>
+              Monitoring surroundings 🧠
+            </p>
+
           </div>
 
+          {/* ANALYTICS */}
+
           <div className="dashboard-box">
-            Safety Analytics
+
+            <h3>
+              Safety Analytics
+            </h3>
+
+            <p>
+              Smart safety insights 📊
+            </p>
+
           </div>
 
-          {/* LIVE LOCATION */}
+          {/* LOCATION */}
 
           <div className="dashboard-box">
 
-            <h3>Live Location</h3>
+            <h3>
+              Live Location
+            </h3>
 
             {location ? (
 
@@ -325,7 +397,9 @@ function Dashboard() {
 
           <div className="dashboard-box">
 
-            <h3>Tracking Status</h3>
+            <h3>
+              Tracking Status
+            </h3>
 
             <p>
               Live tracking active 📡
@@ -337,7 +411,9 @@ function Dashboard() {
 
           <div className="dashboard-box">
 
-            <h3>Journey Status</h3>
+            <h3>
+              Journey Status
+            </h3>
 
             <p>
 
@@ -349,9 +425,47 @@ function Dashboard() {
 
           </div>
 
+          {/* SAFETY SCORE */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              Safety Score
+            </h3>
+
+            <p>
+
+              {safetyScore}
+              {" "}
+              / 100
+
+            </p>
+
+          </div>
+
+          {/* AI SAFETY */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Safety Status
+            </h3>
+
+            <p>
+
+              {safetyScore > 80
+                ? "Safe Area ✅"
+                : safetyScore > 50
+                ? "Moderate Risk ⚠️"
+                : "Danger Zone 🚨"}
+
+            </p>
+
+          </div>
+
         </div>
 
-        {/* MAP */}
+        {/* LIVE MAP */}
 
         <div className="map-section">
 
@@ -359,37 +473,51 @@ function Dashboard() {
             Live Safety Tracking
           </h2>
 
-          <LiveMap location={location} />
+          <LiveMap
+            location={location}
+          />
 
         </div>
 
         {/* LOGOUT */}
 
         <button
+
           className="auth-btn"
+
           onClick={handleLogout}
+
           style={{
             marginTop: "30px",
             maxWidth: "200px",
           }}
+
         >
           Logout
         </button>
 
       </div>
 
-      {/* SOS BUTTON */}
+      {/* FLOATING SOS */}
 
       <SOSButton
-        onClick={() => setShowSOS(true)}
+        onClick={() =>
+          setShowSOS(true)
+        }
       />
 
       {/* SOS MODAL */}
 
       <SOSModal
+
         show={showSOS}
-        onClose={() => setShowSOS(false)}
+
+        onClose={() =>
+          setShowSOS(false)
+        }
+
         onConfirm={activateSOS}
+
       />
 
     </div>
