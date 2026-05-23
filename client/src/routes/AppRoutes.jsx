@@ -9,6 +9,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import Contacts from "../pages/Contacts/Contacts";
 import JourneyHistory from "../pages/JourneyHistory/JourneyHistory";
 import Notifications from "../pages/Notifications/Notifications";
+import GuardianAlerts from "../pages/GuardianAlerts/GuardianAlerts";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -60,6 +61,16 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/guardian-alerts"
+            element={
+              <ProtectedRoute>
+                <GuardianAlerts />
+              </ProtectedRoute>
+            }
+          />
+
+
         </Routes>
 
       </MainLayout>

@@ -1,5 +1,6 @@
 import Emergency from "../models/Emergency.js";
-import {createNotification,} from "./notificationController.js";
+import { createNotification, } from "./notificationController.js";
+import { createGuardianAlerts, } from "./guardianAlertController.js";
 export const createEmergency =
   async (req, res) => {
 
@@ -23,20 +24,30 @@ export const createEmergency =
         emergency,
 
       });
-/* CREATE NOTIFICATION */
+      /* CREATE NOTIFICATION */
 
-await createNotification(
+      await createNotification(
 
-  req.user._id,
+        req.user._id,
 
-  "Emergency SOS Activated",
+        "Emergency SOS Activated",
 
-  "Your emergency SOS alert has been triggered.",
+        "Your emergency SOS alert has been triggered.",
 
-  "emergency"
+        "emergency"
 
-);  
-    } catch (error) {
+      );
+      /* GUARDIAN ALERTS */
+
+      await createGuardianAlerts(
+
+        req.user._id,
+
+        emergency._id
+
+      );
+    }
+    catch (error) {
 
       res.status(500).json({
         message: error.message,
@@ -44,4 +55,4 @@ await createNotification(
 
     }
 
-};
+  };

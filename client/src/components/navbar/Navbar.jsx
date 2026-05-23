@@ -41,6 +41,11 @@ function Navbar() {
               </Link>
             </li>
             <li>
+              <Link to="/guardian-alerts">
+                Guardian Alerts
+              </Link>
+            </li>
+            <li>
               <Link to="/profile">
                 Profile
               </Link>
