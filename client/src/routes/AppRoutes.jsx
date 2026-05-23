@@ -8,6 +8,7 @@ import Register from "../pages/Register/Register";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import Contacts from "../pages/Contacts/Contacts";
 import JourneyHistory from "../pages/JourneyHistory/JourneyHistory";
+import Notifications from "../pages/Notifications/Notifications";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -48,6 +49,14 @@ function AppRoutes() {
             element={
               <ProtectedRoute>
                 <JourneyHistory />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <ProtectedRoute>
+                <Notifications />
               </ProtectedRoute>
             }
           />

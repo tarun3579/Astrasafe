@@ -1,5 +1,5 @@
 import Emergency from "../models/Emergency.js";
-
+import {createNotification,} from "./notificationController.js";
 export const createEmergency =
   async (req, res) => {
 
@@ -23,7 +23,19 @@ export const createEmergency =
         emergency,
 
       });
+/* CREATE NOTIFICATION */
 
+await createNotification(
+
+  req.user._id,
+
+  "Emergency SOS Activated",
+
+  "Your emergency SOS alert has been triggered.",
+
+  "emergency"
+
+);  
     } catch (error) {
 
       res.status(500).json({
