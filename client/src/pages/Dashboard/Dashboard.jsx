@@ -42,6 +42,9 @@ from "../../components/ai/VoiceMonitor";
 import SafeRoutePanel
 from "../../components/ai/SafeRoutePanel";
 
+import EmergencyFeed
+from "../../components/dashboard/EmergencyFeed";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -506,6 +509,20 @@ function Dashboard() {
 
           </div>
 
+          {/* COMMAND CENTER */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              Emergency Command Center
+            </h3>
+
+            <p>
+              Live emergency monitoring active 🚨
+            </p>
+
+          </div>
+
         </div>
 
         {/* LIVE MAP */}
@@ -532,11 +549,19 @@ function Dashboard() {
 
         </div>
 
-        {/* SAFE ROUTE AI */}
+        {/* SAFE ROUTE */}
 
         <div className="safe-route-section">
 
           <SafeRoutePanel />
+
+        </div>
+
+        {/* COMMAND CENTER */}
+
+        <div className="command-center-section">
+
+          <EmergencyFeed />
 
         </div>
 
