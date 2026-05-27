@@ -1091,3 +1091,96 @@ main {
 
   font-weight: bold;
 }
+/* INCIDENTS */
+
+.incidents-page {
+
+  min-height: calc(100vh - 80px);
+
+  padding: 50px;
+
+  background-color: #020617;
+}
+
+.incidents-card {
+
+  background-color: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 12px;
+
+  padding: 40px;
+}
+
+/* STATS */
+
+.incident-stats {
+
+  margin-top: 30px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+
+  gap: 20px;
+}
+
+.stat-box {
+
+  background-color: #111827;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 10px;
+
+  padding: 25px;
+
+  text-align: center;
+}
+
+.stat-box h2 {
+
+  font-size: 2rem;
+
+  color: #ef4444;
+}
+
+/* LIST */
+
+.incident-list {
+
+  margin-top: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.incident-item {
+
+  background-color: #111827;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 10px;
+
+  padding: 25px;
+}
+
+.incident-item h3 {
+
+  color: #38bdf8;
+
+  margin-bottom: 10px;
+}
+
+.incident-item p {
+
+  color: #cbd5e1;
+
+  margin-bottom: 15px;
+}

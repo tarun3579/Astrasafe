@@ -46,6 +46,11 @@ function Navbar() {
               </Link>
             </li>
             <li>
+              <Link to="/incidents">
+                Incidents
+              </Link>
+            </li>
+            <li>
               <Link to="/profile">
                 Profile
               </Link>

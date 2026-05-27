@@ -1,6 +1,7 @@
 import Emergency from "../models/Emergency.js";
 import { createNotification, } from "./notificationController.js";
 import { createGuardianAlerts, } from "./guardianAlertController.js";
+import {createIncident,} from "./incidentController.js";
 export const createEmergency =
   async (req, res) => {
 
@@ -46,6 +47,21 @@ export const createEmergency =
         emergency._id
 
       );
+      /* INCIDENT LOG */
+
+await createIncident(
+
+  req.user._id,
+
+  "Emergency SOS Activated",
+
+  "AI/Manual emergency trigger activated",
+
+  "emergency",
+
+  "critical"
+
+);
     }
     catch (error) {
 

@@ -10,6 +10,7 @@ import Contacts from "../pages/Contacts/Contacts";
 import JourneyHistory from "../pages/JourneyHistory/JourneyHistory";
 import Notifications from "../pages/Notifications/Notifications";
 import GuardianAlerts from "../pages/GuardianAlerts/GuardianAlerts";
+import Incidents from "../pages/Incidents/Incidents";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -69,7 +70,14 @@ function AppRoutes() {
               </ProtectedRoute>
             }
           />
-
+          <Route
+            path="/incidents"
+            element={
+              <ProtectedRoute>
+                <Incidents />
+              </ProtectedRoute>
+            }
+          />
 
         </Routes>
 
