@@ -39,6 +39,9 @@ from "../../components/safety/SOSModal";
 import VoiceMonitor
 from "../../components/ai/VoiceMonitor";
 
+import SafeRoutePanel
+from "../../components/ai/SafeRoutePanel";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -167,7 +170,7 @@ function Dashboard() {
 
   }
 
-  /* LOCATION TRACKING */
+  /* REALTIME LOCATION TRACKING */
 
   useEffect(() => {
 
@@ -325,9 +328,11 @@ function Dashboard() {
 
         </div>
 
-        {/* GRID */}
+        {/* DASHBOARD GRID */}
 
         <div className="dashboard-grid">
+
+          {/* SOS */}
 
           <div className="dashboard-box">
 
@@ -341,6 +346,8 @@ function Dashboard() {
 
           </div>
 
+          {/* TRACKING */}
+
           <div className="dashboard-box">
 
             <h3>
@@ -353,6 +360,8 @@ function Dashboard() {
 
           </div>
 
+          {/* AI */}
+
           <div className="dashboard-box">
 
             <h3>
@@ -364,6 +373,8 @@ function Dashboard() {
             </p>
 
           </div>
+
+          {/* ANALYTICS */}
 
           <div className="dashboard-box">
 
@@ -447,7 +458,7 @@ function Dashboard() {
 
           </div>
 
-          {/* AI STATUS */}
+          {/* AI SAFETY */}
 
           <div className="dashboard-box">
 
@@ -481,9 +492,23 @@ function Dashboard() {
 
           </div>
 
+          {/* AI NAVIGATION */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Navigation Intelligence
+            </h3>
+
+            <p>
+              Smart route analysis active 🛣️
+            </p>
+
+          </div>
+
         </div>
 
-        {/* MAP */}
+        {/* LIVE MAP */}
 
         <div className="map-section">
 
@@ -504,6 +529,14 @@ function Dashboard() {
           <VoiceMonitor
             onPanic={handleAIPanic}
           />
+
+        </div>
+
+        {/* SAFE ROUTE AI */}
+
+        <div className="safe-route-section">
+
+          <SafeRoutePanel />
 
         </div>
 
