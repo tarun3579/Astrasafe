@@ -76,7 +76,7 @@ function Dashboard() {
     navigate("/login");
   }
 
-  /* SOS */
+  /* MANUAL SOS */
 
   async function activateSOS() {
 
@@ -92,6 +92,29 @@ function Dashboard() {
     } catch (error) {
 
       alert("SOS failed");
+
+    }
+
+  }
+
+  /* AI AUTO SOS */
+
+  async function handleAIPanic() {
+
+    try {
+
+      const data =
+        await createSOS();
+
+      alert(
+        "🚨 AI Auto SOS Triggered!"
+      );
+
+      console.log(data);
+
+    } catch (error) {
+
+      console.log(error);
 
     }
 
@@ -144,7 +167,7 @@ function Dashboard() {
 
   }
 
-  /* REALTIME LOCATION TRACKING */
+  /* LOCATION TRACKING */
 
   useEffect(() => {
 
@@ -236,7 +259,7 @@ function Dashboard() {
 
   }, [isJourneyActive, journeyId]);
 
-  /* RECEIVE REALTIME LOCATION */
+  /* SOCKET RECEIVE */
 
   useEffect(() => {
 
@@ -302,11 +325,9 @@ function Dashboard() {
 
         </div>
 
-        {/* DASHBOARD GRID */}
+        {/* GRID */}
 
         <div className="dashboard-grid">
-
-          {/* SOS */}
 
           <div className="dashboard-box">
 
@@ -320,8 +341,6 @@ function Dashboard() {
 
           </div>
 
-          {/* TRACKING */}
-
           <div className="dashboard-box">
 
             <h3>
@@ -334,8 +353,6 @@ function Dashboard() {
 
           </div>
 
-          {/* AI */}
-
           <div className="dashboard-box">
 
             <h3>
@@ -347,8 +364,6 @@ function Dashboard() {
             </p>
 
           </div>
-
-          {/* ANALYTICS */}
 
           <div className="dashboard-box">
 
@@ -396,21 +411,7 @@ function Dashboard() {
 
           </div>
 
-          {/* TRACKING STATUS */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              Tracking Status
-            </h3>
-
-            <p>
-              Live tracking active 📡
-            </p>
-
-          </div>
-
-          {/* JOURNEY STATUS */}
+          {/* JOURNEY */}
 
           <div className="dashboard-box">
 
@@ -446,7 +447,7 @@ function Dashboard() {
 
           </div>
 
-          {/* AI SAFETY */}
+          {/* AI STATUS */}
 
           <div className="dashboard-box">
 
@@ -466,9 +467,23 @@ function Dashboard() {
 
           </div>
 
+          {/* AI AUTOMATION */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Emergency Automation
+            </h3>
+
+            <p>
+              Auto SOS system active 🤖
+            </p>
+
+          </div>
+
         </div>
 
-        {/* LIVE MAP */}
+        {/* MAP */}
 
         <div className="map-section">
 
@@ -482,11 +497,13 @@ function Dashboard() {
 
         </div>
 
-        {/* AI VOICE MONITOR */}
+        {/* AI VOICE */}
 
         <div className="voice-section">
 
-          <VoiceMonitor />
+          <VoiceMonitor
+            onPanic={handleAIPanic}
+          />
 
         </div>
 

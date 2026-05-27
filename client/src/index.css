@@ -1071,3 +1071,23 @@ main {
 
   text-align: center;
 }
+/* AUTO SOS */
+
+.auto-sos-alert {
+
+  margin-top: 20px;
+
+  background-color: #991b1b;
+
+  border: 1px solid #ef4444;
+
+  padding: 20px;
+
+  border-radius: 10px;
+
+  color: white;
+
+  text-align: center;
+
+  font-weight: bold;
+}

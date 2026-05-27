@@ -9,7 +9,7 @@ import {
   detectPanic,
 } from "../../utils/voiceDetection";
 
-function VoiceMonitor() {
+function VoiceMonitor({ onPanic }) {
 
   const [listening, setListening] =
     useState(false);
@@ -18,6 +18,9 @@ function VoiceMonitor() {
     useState("");
 
   const [panicDetected, setPanicDetected] =
+    useState(false);
+
+  const [sosTriggered, setSosTriggered] =
     useState(false);
 
   useEffect(() => {
@@ -71,15 +74,28 @@ function VoiceMonitor() {
 
       /* DETECT PANIC */
 
-      if (detectPanic(text)) {
+      if (
+        detectPanic(text) &&
+        !sosTriggered
+      ) {
 
         setPanicDetected(true);
+
+        setSosTriggered(true);
+
+        /* AUTO SOS */
+
+        if (onPanic) {
+
+          onPanic();
+
+        }
 
       }
 
     };
 
-    /* START */
+    /* START LISTENING */
 
     if (listening) {
 
@@ -95,7 +111,19 @@ function VoiceMonitor() {
 
     };
 
-  }, [listening]);
+  }, [listening, onPanic, sosTriggered]);
+
+  /* RESET */
+
+  function resetMonitoring() {
+
+    setTranscript("");
+
+    setPanicDetected(false);
+
+    setSosTriggered(false);
+
+  }
 
   return (
 
@@ -104,6 +132,8 @@ function VoiceMonitor() {
       <h2>
         AI Voice Monitoring
       </h2>
+
+      {/* BUTTON */}
 
       <button
 
@@ -125,6 +155,8 @@ function VoiceMonitor() {
 
       </button>
 
+      {/* STATUS */}
+
       <div className="voice-status">
 
         <p>
@@ -140,6 +172,8 @@ function VoiceMonitor() {
 
       </div>
 
+      {/* TRANSCRIPT */}
+
       <div className="transcript-box">
 
         <h3>
@@ -152,6 +186,8 @@ function VoiceMonitor() {
 
       </div>
 
+      {/* PANIC ALERT */}
+
       {panicDetected && (
 
         <div className="panic-alert">
@@ -159,6 +195,34 @@ function VoiceMonitor() {
           🚨 Panic Keywords Detected!
 
         </div>
+
+      )}
+
+      {/* AUTO SOS */}
+
+      {sosTriggered && (
+
+        <div className="auto-sos-alert">
+
+          🚨 Automatic SOS Activated
+
+        </div>
+
+      )}
+
+      {/* RESET */}
+
+      {(panicDetected || sosTriggered) && (
+
+        <button
+          className="auth-btn"
+          style={{
+            marginTop: "20px",
+          }}
+          onClick={resetMonitoring}
+        >
+          Reset AI Monitor
+        </button>
 
       )}
 
