@@ -1782,3 +1782,371 @@ main {
 
   margin-bottom: 10px;
 }
+/* ======================================== */
+/* ENTERPRISE DASHBOARD UI */
+/* ======================================== */
+
+.enterprise-dashboard {
+
+  display: flex;
+
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      135deg,
+      #020617,
+      #0f172a
+    );
+
+  color: white;
+}
+
+/* SIDEBAR */
+
+.dashboard-sidebar {
+
+  width: 280px;
+
+  background:
+    rgba(15, 23, 42, 0.95);
+
+  backdrop-filter: blur(15px);
+
+  border-right:
+    1px solid rgba(255,255,255,0.08);
+
+  padding: 30px;
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  bottom: 0;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  z-index: 1000;
+}
+
+/* LOGO */
+
+.sidebar-logo h2 {
+
+  font-size: 2rem;
+
+  color: #38bdf8;
+}
+
+.sidebar-logo p {
+
+  margin-top: 8px;
+
+  color: #94a3b8;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav {
+
+  margin-top: 50px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.nav-item {
+
+  padding: 16px 18px;
+
+  border-radius: 12px;
+
+  background:
+    rgba(255,255,255,0.03);
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.nav-item:hover {
+
+  background:
+    rgba(56,189,248,0.15);
+
+  transform: translateX(5px);
+}
+
+.active-nav {
+
+  background:
+    linear-gradient(
+      90deg,
+      #2563eb,
+      #38bdf8
+    );
+}
+
+/* LOGOUT BUTTON */
+
+.logout-btn {
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ef4444,
+      #dc2626
+    );
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+
+  transform: scale(1.03);
+}
+
+/* MAIN AREA */
+
+.dashboard-main {
+
+  flex: 1;
+
+  margin-left: 280px;
+
+  padding: 40px;
+}
+
+/* HEADER */
+
+.dashboard-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+
+  font-size: 2.5rem;
+}
+
+.dashboard-header p {
+
+  margin-top: 10px;
+
+  color: #94a3b8;
+}
+
+/* SYSTEM STATUS */
+
+.header-status {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  padding: 14px 22px;
+
+  border-radius: 30px;
+}
+
+.status-dot {
+
+  width: 12px;
+
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow:
+    0 0 10px #22c55e;
+}
+
+/* GRID */
+
+.enterprise-dashboard .dashboard-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 25px;
+
+  margin-top: 30px;
+}
+
+/* GLASSMORPHISM CARDS */
+
+.enterprise-dashboard .dashboard-box {
+
+  background:
+    rgba(255,255,255,0.05);
+
+  backdrop-filter: blur(12px);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  border-radius: 18px;
+
+  padding: 30px;
+
+  transition: 0.3s;
+
+  text-align: left;
+}
+
+.enterprise-dashboard .dashboard-box:hover {
+
+  transform: translateY(-5px);
+
+  border-color: #38bdf8;
+}
+
+.enterprise-dashboard .dashboard-box h3 {
+
+  color: #94a3b8;
+
+  margin-bottom: 15px;
+}
+
+.enterprise-dashboard .dashboard-box h2 {
+
+  font-size: 2rem;
+
+  color: #38bdf8;
+}
+
+/* SECTIONS */
+
+.dashboard-section {
+
+  margin-top: 40px;
+
+  background:
+    rgba(255,255,255,0.04);
+
+  backdrop-filter: blur(12px);
+
+  border:
+    1px solid rgba(255,255,255,0.08);
+
+  border-radius: 20px;
+
+  padding: 30px;
+}
+
+/* BUTTONS */
+
+.enterprise-dashboard .start-btn,
+.enterprise-dashboard .stop-btn {
+
+  padding: 14px 30px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.enterprise-dashboard .start-btn {
+
+  background:
+    linear-gradient(
+      90deg,
+      #22c55e,
+      #16a34a
+    );
+}
+
+.enterprise-dashboard .stop-btn {
+
+  background:
+    linear-gradient(
+      90deg,
+      #ef4444,
+      #dc2626
+    );
+}
+
+.enterprise-dashboard .start-btn:hover,
+.enterprise-dashboard .stop-btn:hover {
+
+  transform: scale(1.03);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .dashboard-sidebar {
+
+    display: none;
+  }
+
+  .dashboard-main {
+
+    margin-left: 0;
+
+    padding: 20px;
+  }
+
+  .dashboard-header {
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 20px;
+  }
+
+}
+/* SIDEBAR LINKS */
+
+.nav-link {
+
+  text-decoration: none;
+
+  color: white;
+}

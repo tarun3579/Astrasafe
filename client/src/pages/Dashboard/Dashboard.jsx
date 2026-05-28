@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 
-import { useNavigate } from "react-router-dom";
+import {
+
+  useNavigate,
+  Link,
+
+} from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 
@@ -69,8 +74,6 @@ function Dashboard() {
 
   const navigate = useNavigate();
 
-  /* STATES */
-
   const [showSOS, setShowSOS] =
     useState(false);
 
@@ -100,7 +103,7 @@ function Dashboard() {
     navigate("/login");
   }
 
-  /* MANUAL SOS */
+  /* SOS */
 
   async function activateSOS() {
 
@@ -121,7 +124,7 @@ function Dashboard() {
 
   }
 
-  /* AI AUTO SOS */
+  /* AI SOS */
 
   async function handleAIPanic() {
 
@@ -188,7 +191,7 @@ function Dashboard() {
 
   }
 
-  /* REALTIME LOCATION */
+  /* LOCATION */
 
   useEffect(() => {
 
@@ -213,11 +216,7 @@ function Dashboard() {
 
             };
 
-            /* UPDATE UI */
-
             setLocation(newLocation);
-
-            /* SOCKET */
 
             socket.emit(
               "send-location",
@@ -226,13 +225,9 @@ function Dashboard() {
 
             try {
 
-              /* SAVE LOCATION */
-
               await saveLocation(
                 newLocation
               );
-
-              /* UPDATE JOURNEY */
 
               if (
                 isJourneyActive &&
@@ -280,7 +275,7 @@ function Dashboard() {
 
   }, [isJourneyActive, journeyId]);
 
-  /* SOCKET RECEIVE */
+  /* SOCKET */
 
   useEffect(() => {
 
@@ -306,35 +301,170 @@ function Dashboard() {
 
   return (
 
-    <div className="dashboard-page">
+    <div className="enterprise-dashboard">
 
-      <div className="dashboard-card">
+      {/* SIDEBAR */}
 
-        <h1>
+      <aside className="dashboard-sidebar">
 
-          Welcome,
-          {" "}
+        <div>
 
-          {user?.fullName}
+          <div className="sidebar-logo">
 
-        </h1>
+            <h2>
+              AstraSafe
+            </h2>
 
-        <p>
-          AstraSafe AI Protection Dashboard
-        </p>
+            <p>
+              AI Protection System
+            </p>
 
-        {/* JOURNEY BUTTONS */}
+          </div>
+
+          {/* NAVIGATION */}
+
+          <nav className="sidebar-nav">
+
+            <Link
+              to="/dashboard"
+              className="nav-link"
+            >
+
+              <div className="nav-item active-nav">
+
+                🏠 Dashboard
+
+              </div>
+
+            </Link>
+
+            <Link
+              to="/journeys"
+              className="nav-link"
+            >
+
+              <div className="nav-item">
+
+                🗺️ Live Tracking
+
+              </div>
+
+            </Link>
+
+            <Link
+              to="/incidents"
+              className="nav-link"
+            >
+
+              <div className="nav-item">
+
+                🚨 Emergency
+
+              </div>
+
+            </Link>
+
+            <Link
+              to="/notifications"
+              className="nav-link"
+            >
+
+              <div className="nav-item">
+
+                🤖 AI Systems
+
+              </div>
+
+            </Link>
+
+            <Link
+              to="/guardian-alerts"
+              className="nav-link"
+            >
+
+              <div className="nav-item">
+
+                👨‍👩‍👧 Guardians
+
+              </div>
+
+            </Link>
+
+            <Link
+              to="/profile"
+              className="nav-link"
+            >
+
+              <div className="nav-item">
+
+                📊 Analytics
+
+              </div>
+
+            </Link>
+
+          </nav>
+
+        </div>
+
+        {/* LOGOUT */}
+
+        <button
+          className="logout-btn"
+          onClick={handleLogout}
+        >
+
+          Logout
+
+        </button>
+
+      </aside>
+
+      {/* MAIN */}
+
+      <main className="dashboard-main">
+
+        {/* HEADER */}
+
+        <header className="dashboard-header">
+
+          <div>
+
+            <h1>
+
+              Welcome,
+              {" "}
+              {user?.fullName}
+
+            </h1>
+
+            <p>
+              AI Emergency Intelligence Center
+            </p>
+
+          </div>
+
+          <div className="header-status">
+
+            <span className="status-dot">
+
+            </span>
+
+            System Active
+
+          </div>
+
+        </header>
+
+        {/* JOURNEY */}
 
         <div className="journey-controls">
 
           {!isJourneyActive ? (
 
             <button
-
               className="start-btn"
-
               onClick={handleStartJourney}
-
             >
 
               Start Journey
@@ -344,11 +474,8 @@ function Dashboard() {
           ) : (
 
             <button
-
               className="stop-btn"
-
               onClick={handleStopJourney}
-
             >
 
               Stop Journey
@@ -359,115 +486,9 @@ function Dashboard() {
 
         </div>
 
-        {/* DASHBOARD GRID */}
+        {/* GRID */}
 
         <div className="dashboard-grid">
-
-          <div className="dashboard-box">
-
-            <h3>
-              Emergency SOS
-            </h3>
-
-            <p>
-              Emergency response ready 🚨
-            </p>
-
-          </div>
-
-          <div className="dashboard-box">
-
-            <h3>
-              Live Tracking
-            </h3>
-
-            <p>
-              GPS tracking active 📡
-            </p>
-
-          </div>
-
-          <div className="dashboard-box">
-
-            <h3>
-              AI Threat Detection
-            </h3>
-
-            <p>
-              Voice monitoring active 🧠
-            </p>
-
-          </div>
-
-          <div className="dashboard-box">
-
-            <h3>
-              Safety Analytics
-            </h3>
-
-            <p>
-              Smart safety insights 📊
-            </p>
-
-          </div>
-
-          {/* LOCATION */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              Live Location
-            </h3>
-
-            {location ? (
-
-              <p>
-
-                Lat:
-                {" "}
-
-                {location.latitude.toFixed(4)}
-
-                <br />
-
-                Long:
-                {" "}
-
-                {location.longitude.toFixed(4)}
-
-              </p>
-
-            ) : (
-
-              <p>
-                Fetching location...
-              </p>
-
-            )}
-
-          </div>
-
-          {/* JOURNEY */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              Journey Status
-            </h3>
-
-            <p>
-
-              {isJourneyActive
-
-                ? "Journey Active 🚗"
-
-                : "No Active Journey"}
-
-            </p>
-
-          </div>
-
-          {/* SAFETY SCORE */}
 
           <div className="dashboard-box">
 
@@ -475,163 +496,49 @@ function Dashboard() {
               Safety Score
             </h3>
 
-            <p>
-
-              {safetyScore}
-              {" "}
-              / 100
-
-            </p>
+            <h2>
+              {safetyScore}/100
+            </h2>
 
           </div>
-
-          {/* AI STATUS */}
 
           <div className="dashboard-box">
 
             <h3>
-              AI Safety Status
+              Journey Status
             </h3>
 
-            <p>
+            <h2>
 
-              {safetyScore > 80
+              {isJourneyActive
+                ? "ACTIVE"
+                : "IDLE"}
 
-                ? "Safe Area ✅"
-
-                : safetyScore > 50
-
-                ? "Moderate Risk ⚠️"
-
-                : "Danger Zone 🚨"}
-
-            </p>
+            </h2>
 
           </div>
-
-          {/* AI AUTOMATION */}
 
           <div className="dashboard-box">
 
             <h3>
-              AI Emergency Automation
+              AI Monitoring
             </h3>
 
-            <p>
-              Auto SOS system active 🤖
-            </p>
+            <h2>
+              ACTIVE
+            </h2>
 
           </div>
-
-          {/* ROUTING */}
 
           <div className="dashboard-box">
 
             <h3>
-              AI Navigation Intelligence
+              Emergency Status
             </h3>
 
-            <p>
-              Smart route analysis active 🛣️
-            </p>
-
-          </div>
-
-          {/* COMMAND CENTER */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              Emergency Command Center
-            </h3>
-
-            <p>
-              Live emergency monitoring active 🚨
-            </p>
-
-          </div>
-
-          {/* HEATMAP */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              AI Heatmap Intelligence
-            </h3>
-
-            <p>
-              Realtime risk visualization active 🌍
-            </p>
-
-          </div>
-
-          {/* CHAT */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              Emergency Communication
-            </h3>
-
-            <p>
-              Realtime emergency messaging active 💬
-            </p>
-
-          </div>
-
-          {/* AI ASSISTANT */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              AI Emergency Assistant
-            </h3>
-
-            <p>
-              Intelligent safety guidance active 🤖
-            </p>
-
-          </div>
-
-          {/* ANOMALY */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              AI Behavioral Detection
-            </h3>
-
-            <p>
-              Predictive anomaly monitoring active 🧠
-            </p>
-
-          </div>
-
-          {/* PRIORITY */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              AI Emergency Priority
-            </h3>
-
-            <p>
-              Intelligent emergency ranking active 🚨
-            </p>
-
-          </div>
-
-          {/* GUARDIAN */}
-
-          <div className="dashboard-box">
-
-            <h3>
-              Guardian Coordination
-            </h3>
-
-            <p>
-              Emergency response workflow active 👨‍👩‍👧
-            </p>
+            <h2>
+              SECURED
+            </h2>
 
           </div>
 
@@ -639,131 +546,91 @@ function Dashboard() {
 
         {/* LIVE MAP */}
 
-        <div className="map-section">
+        <section className="dashboard-section">
 
           <h2>
-            Live Safety Tracking
+            Live Tracking
           </h2>
 
           <LiveMap
             location={location}
           />
 
-        </div>
+        </section>
 
-        {/* VOICE */}
+        {/* AI SYSTEMS */}
 
-        <div className="voice-section">
+        <section className="dashboard-section">
 
           <VoiceMonitor
             onPanic={handleAIPanic}
           />
 
-        </div>
+        </section>
 
-        {/* SAFE ROUTE */}
-
-        <div className="safe-route-section">
+        <section className="dashboard-section">
 
           <SafeRoutePanel />
 
-        </div>
+        </section>
 
-        {/* COMMAND CENTER */}
-
-        <div className="command-center-section">
+        <section className="dashboard-section">
 
           <EmergencyFeed />
 
-        </div>
+        </section>
 
-        {/* HEATMAP */}
-
-        <div className="heatmap-section">
+        <section className="dashboard-section">
 
           <EmergencyHeatmap />
 
-        </div>
+        </section>
 
-        {/* CHAT */}
-
-        <div className="chat-section">
+        <section className="dashboard-section">
 
           <EmergencyChat />
 
-        </div>
+        </section>
 
-        {/* AI ASSISTANT */}
-
-        <div className="assistant-section">
+        <section className="dashboard-section">
 
           <EmergencyAssistant
             safetyScore={safetyScore}
           />
 
-        </div>
+        </section>
 
-        {/* ANOMALY */}
-
-        <div className="anomaly-section">
+        <section className="dashboard-section">
 
           <AnomalyMonitor
             safetyScore={safetyScore}
           />
 
-        </div>
+        </section>
 
-        {/* PRIORITY */}
-
-        <div className="priority-section">
+        <section className="dashboard-section">
 
           <PriorityCenter
             safetyScore={safetyScore}
           />
 
-        </div>
+        </section>
 
-        {/* GUARDIAN RESPONSE */}
-
-        <div className="guardian-response-section">
+        <section className="dashboard-section">
 
           <GuardianResponseCenter />
 
-        </div>
+        </section>
 
-        {/* LOGOUT */}
+      </main>
 
-        <button
-
-          className="auth-btn"
-
-          onClick={handleLogout}
-
-          style={{
-
-            marginTop: "30px",
-
-            maxWidth: "200px",
-
-          }}
-
-        >
-
-          Logout
-
-        </button>
-
-      </div>
-
-      {/* FLOATING SOS */}
+      {/* SOS */}
 
       <SOSButton
         onClick={() =>
           setShowSOS(true)
         }
       />
-
-      {/* SOS MODAL */}
 
       <SOSModal
 
@@ -778,6 +645,7 @@ function Dashboard() {
       />
 
     </div>
+
   );
 }
 
