@@ -1390,3 +1390,96 @@ main {
 
   overflow: hidden;
 }
+/* CHAT */
+
+.chat-section {
+
+  margin-top: 50px;
+}
+
+.chat-container {
+
+  background-color: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 12px;
+
+  padding: 40px;
+}
+
+/* CHAT BOX */
+
+.chat-box {
+
+  margin-top: 25px;
+
+  height: 350px;
+
+  overflow-y: auto;
+
+  background-color: #111827;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 10px;
+
+  padding: 20px;
+}
+
+.chat-message {
+
+  background-color: #1e293b;
+
+  padding: 15px;
+
+  border-radius: 8px;
+
+  margin-bottom: 15px;
+}
+
+.chat-message p {
+
+  color: #e2e8f0;
+}
+
+/* FORM */
+
+.chat-form {
+
+  margin-top: 25px;
+
+  display: flex;
+
+  gap: 15px;
+}
+
+.chat-form input {
+
+  flex: 1;
+
+  padding: 14px;
+
+  border-radius: 8px;
+
+  border: 1px solid #334155;
+
+  background-color: #111827;
+
+  color: white;
+}
+
+.chat-form button {
+
+  padding: 14px 25px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background-color: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+}

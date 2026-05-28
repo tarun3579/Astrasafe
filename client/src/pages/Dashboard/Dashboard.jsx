@@ -48,6 +48,9 @@ from "../../components/ai/SafeRoutePanel";
 import EmergencyFeed
 from "../../components/dashboard/EmergencyFeed";
 
+import EmergencyChat
+from "../../components/chat/EmergencyChat";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -553,6 +556,20 @@ function Dashboard() {
 
           </div>
 
+          {/* CHAT */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              Emergency Communication
+            </h3>
+
+            <p>
+              Realtime emergency messaging active 💬
+            </p>
+
+          </div>
+
         </div>
 
         {/* LIVE MAP */}
@@ -600,6 +617,14 @@ function Dashboard() {
         <div className="heatmap-section">
 
           <EmergencyHeatmap />
+
+        </div>
+
+        {/* CHAT */}
+
+        <div className="chat-section">
+
+          <EmergencyChat />
 
         </div>
 
