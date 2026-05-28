@@ -10,6 +10,7 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import guardianAlertRoutes from "./routes/guardianAlertRoutes.js";
 import incidentRoutes from "./routes/incidentRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
+import guardianResponseRoutes from "./routes/guardianResponseRoutes.js";
 const app = express();
 
 app.use(cors());
@@ -31,4 +32,5 @@ app.use("/api/notifications",notificationRoutes);
 app.use("/api/guardian-alerts",guardianAlertRoutes);
 app.use("/api/incidents",incidentRoutes);
 app.use("/api/chat",chatRoutes);
+app.use("/api/guardian-responses",guardianResponseRoutes);
 export default app;

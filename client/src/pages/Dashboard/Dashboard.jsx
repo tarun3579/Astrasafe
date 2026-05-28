@@ -60,6 +60,9 @@ from "../../components/ai/AnomalyMonitor";
 import PriorityCenter
 from "../../components/ai/PriorityCenter";
 
+import GuardianResponseCenter
+from "../../components/dashboard/GuardianResponseCenter";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -124,14 +127,11 @@ function Dashboard() {
 
     try {
 
-      const data =
-        await createSOS();
+      await createSOS();
 
       alert(
         "🚨 AI Auto SOS Triggered!"
       );
-
-      console.log(data);
 
     } catch (error) {
 
@@ -213,7 +213,7 @@ function Dashboard() {
 
             };
 
-            /* UPDATE STATE */
+            /* UPDATE UI */
 
             setLocation(newLocation);
 
@@ -323,7 +323,7 @@ function Dashboard() {
           AstraSafe AI Protection Dashboard
         </p>
 
-        {/* JOURNEY CONTROLS */}
+        {/* JOURNEY BUTTONS */}
 
         <div className="journey-controls">
 
@@ -359,7 +359,7 @@ function Dashboard() {
 
         </div>
 
-        {/* GRID */}
+        {/* DASHBOARD GRID */}
 
         <div className="dashboard-grid">
 
@@ -485,7 +485,7 @@ function Dashboard() {
 
           </div>
 
-          {/* AI SAFETY */}
+          {/* AI STATUS */}
 
           <div className="dashboard-box">
 
@@ -523,7 +523,7 @@ function Dashboard() {
 
           </div>
 
-          {/* NAVIGATION */}
+          {/* ROUTING */}
 
           <div className="dashboard-box">
 
@@ -621,6 +621,20 @@ function Dashboard() {
 
           </div>
 
+          {/* GUARDIAN */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              Guardian Coordination
+            </h3>
+
+            <p>
+              Emergency response workflow active 👨‍👩‍👧
+            </p>
+
+          </div>
+
         </div>
 
         {/* LIVE MAP */}
@@ -637,7 +651,7 @@ function Dashboard() {
 
         </div>
 
-        {/* VOICE AI */}
+        {/* VOICE */}
 
         <div className="voice-section">
 
@@ -647,7 +661,7 @@ function Dashboard() {
 
         </div>
 
-        {/* SAFE ROUTES */}
+        {/* SAFE ROUTE */}
 
         <div className="safe-route-section">
 
@@ -699,13 +713,21 @@ function Dashboard() {
 
         </div>
 
-        {/* PRIORITY CENTER */}
+        {/* PRIORITY */}
 
         <div className="priority-section">
 
           <PriorityCenter
             safetyScore={safetyScore}
           />
+
+        </div>
+
+        {/* GUARDIAN RESPONSE */}
+
+        <div className="guardian-response-section">
+
+          <GuardianResponseCenter />
 
         </div>
 
