@@ -54,6 +54,9 @@ from "../../components/chat/EmergencyChat";
 import EmergencyAssistant
 from "../../components/ai/EmergencyAssistant";
 
+import AnomalyMonitor
+from "../../components/ai/AnomalyMonitor";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -357,8 +360,6 @@ function Dashboard() {
 
         <div className="dashboard-grid">
 
-          {/* SOS */}
-
           <div className="dashboard-box">
 
             <h3>
@@ -370,8 +371,6 @@ function Dashboard() {
             </p>
 
           </div>
-
-          {/* TRACKING */}
 
           <div className="dashboard-box">
 
@@ -385,8 +384,6 @@ function Dashboard() {
 
           </div>
 
-          {/* AI DETECTION */}
-
           <div className="dashboard-box">
 
             <h3>
@@ -398,8 +395,6 @@ function Dashboard() {
             </p>
 
           </div>
-
-          {/* ANALYTICS */}
 
           <div className="dashboard-box">
 
@@ -595,6 +590,20 @@ function Dashboard() {
 
           </div>
 
+          {/* ANOMALY */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Behavioral Detection
+            </h3>
+
+            <p>
+              Predictive anomaly monitoring active 🧠
+            </p>
+
+          </div>
+
         </div>
 
         {/* LIVE MAP */}
@@ -658,6 +667,16 @@ function Dashboard() {
         <div className="assistant-section">
 
           <EmergencyAssistant
+            safetyScore={safetyScore}
+          />
+
+        </div>
+
+        {/* ANOMALY */}
+
+        <div className="anomaly-section">
+
+          <AnomalyMonitor
             safetyScore={safetyScore}
           />
 
