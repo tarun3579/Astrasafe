@@ -2150,3 +2150,23 @@ main {
 
   color: white;
 }
+/* PUSH NOTIFICATIONS */
+
+.push-container {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.push-container h2 {
+
+  color: #38bdf8;
+}
+
+.push-container p {
+
+  color: #cbd5e1;
+}

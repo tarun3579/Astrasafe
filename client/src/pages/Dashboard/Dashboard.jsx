@@ -32,11 +32,15 @@ from "../../data/dangerZones";
 
 import socket from "../../socket";
 
+/* MAPS */
+
 import LiveMap
 from "../../components/maps/LiveMap";
 
 import EmergencyHeatmap
 from "../../components/maps/EmergencyHeatmap";
+
+/* SAFETY */
 
 import SOSButton
 from "../../components/safety/SOSButton";
@@ -44,17 +48,13 @@ from "../../components/safety/SOSButton";
 import SOSModal
 from "../../components/safety/SOSModal";
 
+/* AI */
+
 import VoiceMonitor
 from "../../components/ai/VoiceMonitor";
 
 import SafeRoutePanel
 from "../../components/ai/SafeRoutePanel";
-
-import EmergencyFeed
-from "../../components/dashboard/EmergencyFeed";
-
-import EmergencyChat
-from "../../components/chat/EmergencyChat";
 
 import EmergencyAssistant
 from "../../components/ai/EmergencyAssistant";
@@ -65,8 +65,23 @@ from "../../components/ai/AnomalyMonitor";
 import PriorityCenter
 from "../../components/ai/PriorityCenter";
 
+/* DASHBOARD */
+
+import EmergencyFeed
+from "../../components/dashboard/EmergencyFeed";
+
 import GuardianResponseCenter
 from "../../components/dashboard/GuardianResponseCenter";
+
+/* CHAT */
+
+import EmergencyChat
+from "../../components/chat/EmergencyChat";
+
+/* NOTIFICATIONS */
+
+import PushNotification
+from "../../components/notifications/PushNotification";
 
 function Dashboard() {
 
@@ -124,7 +139,7 @@ function Dashboard() {
 
   }
 
-  /* AI SOS */
+  /* AI PANIC */
 
   async function handleAIPanic() {
 
@@ -163,7 +178,9 @@ function Dashboard() {
 
     } catch (error) {
 
-      alert("Failed to start journey");
+      alert(
+        "Failed to start journey"
+      );
 
     }
 
@@ -185,13 +202,15 @@ function Dashboard() {
 
     } catch (error) {
 
-      alert("Failed to stop journey");
+      alert(
+        "Failed to stop journey"
+      );
 
     }
 
   }
 
-  /* LOCATION */
+  /* LOCATION TRACKING */
 
   useEffect(() => {
 
@@ -275,7 +294,7 @@ function Dashboard() {
 
   }, [isJourneyActive, journeyId]);
 
-  /* SOCKET */
+  /* SOCKET LOCATION */
 
   useEffect(() => {
 
@@ -558,7 +577,7 @@ function Dashboard() {
 
         </section>
 
-        {/* AI SYSTEMS */}
+        {/* VOICE MONITOR */}
 
         <section className="dashboard-section">
 
@@ -568,11 +587,15 @@ function Dashboard() {
 
         </section>
 
+        {/* SAFE ROUTE */}
+
         <section className="dashboard-section">
 
           <SafeRoutePanel />
 
         </section>
+
+        {/* FEED */}
 
         <section className="dashboard-section">
 
@@ -580,17 +603,23 @@ function Dashboard() {
 
         </section>
 
+        {/* HEATMAP */}
+
         <section className="dashboard-section">
 
           <EmergencyHeatmap />
 
         </section>
 
+        {/* CHAT */}
+
         <section className="dashboard-section">
 
           <EmergencyChat />
 
         </section>
+
+        {/* AI ASSISTANT */}
 
         <section className="dashboard-section">
 
@@ -600,6 +629,8 @@ function Dashboard() {
 
         </section>
 
+        {/* ANOMALY */}
+
         <section className="dashboard-section">
 
           <AnomalyMonitor
@@ -607,6 +638,8 @@ function Dashboard() {
           />
 
         </section>
+
+        {/* PRIORITY */}
 
         <section className="dashboard-section">
 
@@ -616,21 +649,33 @@ function Dashboard() {
 
         </section>
 
+        {/* GUARDIAN */}
+
         <section className="dashboard-section">
 
           <GuardianResponseCenter />
 
         </section>
 
+        {/* PUSH NOTIFICATIONS */}
+
+        <section className="dashboard-section">
+
+          <PushNotification />
+
+        </section>
+
       </main>
 
-      {/* SOS */}
+      {/* FLOATING SOS */}
 
       <SOSButton
         onClick={() =>
           setShowSOS(true)
         }
       />
+
+      {/* SOS MODAL */}
 
       <SOSModal
 
