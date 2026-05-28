@@ -30,6 +30,9 @@ import socket from "../../socket";
 import LiveMap
 from "../../components/maps/LiveMap";
 
+import EmergencyHeatmap
+from "../../components/maps/EmergencyHeatmap";
+
 import SOSButton
 from "../../components/safety/SOSButton";
 
@@ -173,7 +176,7 @@ function Dashboard() {
 
   }
 
-  /* REALTIME LOCATION TRACKING */
+  /* REALTIME LOCATION */
 
   useEffect(() => {
 
@@ -198,7 +201,7 @@ function Dashboard() {
 
             };
 
-            /* UPDATE UI */
+            /* UPDATE STATE */
 
             setLocation(newLocation);
 
@@ -296,9 +299,12 @@ function Dashboard() {
       <div className="dashboard-card">
 
         <h1>
+
           Welcome,
           {" "}
+
           {user?.fullName}
+
         </h1>
 
         <p>
@@ -312,30 +318,38 @@ function Dashboard() {
           {!isJourneyActive ? (
 
             <button
+
               className="start-btn"
+
               onClick={handleStartJourney}
+
             >
+
               Start Journey
+
             </button>
 
           ) : (
 
             <button
+
               className="stop-btn"
+
               onClick={handleStopJourney}
+
             >
+
               Stop Journey
+
             </button>
 
           )}
 
         </div>
 
-        {/* DASHBOARD GRID */}
+        {/* GRID */}
 
         <div className="dashboard-grid">
-
-          {/* SOS */}
 
           <div className="dashboard-box">
 
@@ -349,8 +363,6 @@ function Dashboard() {
 
           </div>
 
-          {/* TRACKING */}
-
           <div className="dashboard-box">
 
             <h3>
@@ -363,8 +375,6 @@ function Dashboard() {
 
           </div>
 
-          {/* AI */}
-
           <div className="dashboard-box">
 
             <h3>
@@ -376,8 +386,6 @@ function Dashboard() {
             </p>
 
           </div>
-
-          {/* ANALYTICS */}
 
           <div className="dashboard-box">
 
@@ -405,12 +413,14 @@ function Dashboard() {
 
                 Lat:
                 {" "}
+
                 {location.latitude.toFixed(4)}
 
                 <br />
 
                 Long:
                 {" "}
+
                 {location.longitude.toFixed(4)}
 
               </p>
@@ -436,7 +446,9 @@ function Dashboard() {
             <p>
 
               {isJourneyActive
+
                 ? "Journey Active 🚗"
+
                 : "No Active Journey"}
 
             </p>
@@ -472,9 +484,13 @@ function Dashboard() {
             <p>
 
               {safetyScore > 80
+
                 ? "Safe Area ✅"
+
                 : safetyScore > 50
+
                 ? "Moderate Risk ⚠️"
+
                 : "Danger Zone 🚨"}
 
             </p>
@@ -523,6 +539,20 @@ function Dashboard() {
 
           </div>
 
+          {/* HEATMAP */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Heatmap Intelligence
+            </h3>
+
+            <p>
+              Realtime risk visualization active 🌍
+            </p>
+
+          </div>
+
         </div>
 
         {/* LIVE MAP */}
@@ -539,7 +569,7 @@ function Dashboard() {
 
         </div>
 
-        {/* AI VOICE */}
+        {/* VOICE AI */}
 
         <div className="voice-section">
 
@@ -549,7 +579,7 @@ function Dashboard() {
 
         </div>
 
-        {/* SAFE ROUTE */}
+        {/* SAFE ROUTES */}
 
         <div className="safe-route-section">
 
@@ -565,6 +595,14 @@ function Dashboard() {
 
         </div>
 
+        {/* HEATMAP */}
+
+        <div className="heatmap-section">
+
+          <EmergencyHeatmap />
+
+        </div>
+
         {/* LOGOUT */}
 
         <button
@@ -574,12 +612,17 @@ function Dashboard() {
           onClick={handleLogout}
 
           style={{
+
             marginTop: "30px",
+
             maxWidth: "200px",
+
           }}
 
         >
+
           Logout
+
         </button>
 
       </div>
