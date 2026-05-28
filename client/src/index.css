@@ -1483,3 +1483,72 @@ main {
 
   cursor: pointer;
 }
+/* AI ASSISTANT */
+
+.assistant-section {
+
+  margin-top: 50px;
+}
+
+.assistant-container {
+
+  background-color: #0f172a;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 12px;
+
+  padding: 40px;
+}
+
+/* STATUS */
+
+.assistant-status {
+
+  margin-top: 25px;
+
+  background-color: #111827;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 10px;
+
+  padding: 20px;
+}
+
+.assistant-status h3 {
+
+  color: #38bdf8;
+}
+
+/* GRID */
+
+.assistant-grid {
+
+  margin-top: 30px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 20px;
+}
+
+.assistant-card {
+
+  background-color: #111827;
+
+  border: 1px solid #1e293b;
+
+  border-radius: 10px;
+
+  padding: 25px;
+}
+
+.assistant-card p {
+
+  color: #e2e8f0;
+
+  line-height: 1.7;
+}

@@ -51,6 +51,9 @@ from "../../components/dashboard/EmergencyFeed";
 import EmergencyChat
 from "../../components/chat/EmergencyChat";
 
+import EmergencyAssistant
+from "../../components/ai/EmergencyAssistant";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -354,6 +357,8 @@ function Dashboard() {
 
         <div className="dashboard-grid">
 
+          {/* SOS */}
+
           <div className="dashboard-box">
 
             <h3>
@@ -365,6 +370,8 @@ function Dashboard() {
             </p>
 
           </div>
+
+          {/* TRACKING */}
 
           <div className="dashboard-box">
 
@@ -378,6 +385,8 @@ function Dashboard() {
 
           </div>
 
+          {/* AI DETECTION */}
+
           <div className="dashboard-box">
 
             <h3>
@@ -389,6 +398,8 @@ function Dashboard() {
             </p>
 
           </div>
+
+          {/* ANALYTICS */}
 
           <div className="dashboard-box">
 
@@ -514,7 +525,7 @@ function Dashboard() {
 
           </div>
 
-          {/* AI NAVIGATION */}
+          {/* NAVIGATION */}
 
           <div className="dashboard-box">
 
@@ -566,6 +577,20 @@ function Dashboard() {
 
             <p>
               Realtime emergency messaging active 💬
+            </p>
+
+          </div>
+
+          {/* AI ASSISTANT */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Emergency Assistant
+            </h3>
+
+            <p>
+              Intelligent safety guidance active 🤖
             </p>
 
           </div>
@@ -625,6 +650,16 @@ function Dashboard() {
         <div className="chat-section">
 
           <EmergencyChat />
+
+        </div>
+
+        {/* AI ASSISTANT */}
+
+        <div className="assistant-section">
+
+          <EmergencyAssistant
+            safetyScore={safetyScore}
+          />
 
         </div>
 
