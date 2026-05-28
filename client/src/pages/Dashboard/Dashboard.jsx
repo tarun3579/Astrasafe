@@ -57,6 +57,9 @@ from "../../components/ai/EmergencyAssistant";
 import AnomalyMonitor
 from "../../components/ai/AnomalyMonitor";
 
+import PriorityCenter
+from "../../components/ai/PriorityCenter";
+
 function Dashboard() {
 
   const { user, logout } = useAuth();
@@ -604,6 +607,20 @@ function Dashboard() {
 
           </div>
 
+          {/* PRIORITY */}
+
+          <div className="dashboard-box">
+
+            <h3>
+              AI Emergency Priority
+            </h3>
+
+            <p>
+              Intelligent emergency ranking active 🚨
+            </p>
+
+          </div>
+
         </div>
 
         {/* LIVE MAP */}
@@ -677,6 +694,16 @@ function Dashboard() {
         <div className="anomaly-section">
 
           <AnomalyMonitor
+            safetyScore={safetyScore}
+          />
+
+        </div>
+
+        {/* PRIORITY CENTER */}
+
+        <div className="priority-section">
+
+          <PriorityCenter
             safetyScore={safetyScore}
           />
 
