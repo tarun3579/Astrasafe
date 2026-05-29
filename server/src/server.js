@@ -9,6 +9,7 @@ import app from "./app.js";
 import connectDB from "./database/db.js";
 
 import testSmsRoute from "./routes/testSmsRoute.js";
+import aiRoutes from "./routes/aiRoutes.js";
 
 dotenv.config();
 
@@ -72,5 +73,8 @@ server.listen(PORT, () => {
   testSmsRoute
 
 );
-
+app.use(
+  "/api",
+  aiRoutes
+);
 });

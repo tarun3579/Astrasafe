@@ -2170,3 +2170,45 @@ main {
 
   color: #cbd5e1;
 }
+.features-section,
+.how-section,
+.ai-section {
+
+  padding: 80px 40px;
+
+  text-align: center;
+}
+
+.features-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+  gap: 20px;
+
+  margin-top: 30px;
+}
+
+.feature-card {
+
+  padding: 30px;
+
+  background: #0f172a;
+
+  border-radius: 15px;
+
+  color: white;
+}
+
+.footer {
+
+  text-align: center;
+
+  padding: 40px;
+
+  border-top: 1px solid #1e293b;
+
+  margin-top: 50px;
+}
