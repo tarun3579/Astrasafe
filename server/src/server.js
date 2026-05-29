@@ -8,6 +8,8 @@ import app from "./app.js";
 
 import connectDB from "./database/db.js";
 
+import testSmsRoute from "./routes/testSmsRoute.js";
+
 dotenv.config();
 
 connectDB();
@@ -63,5 +65,12 @@ server.listen(PORT, () => {
   console.log(
     `Server running on port ${PORT}`
   );
+  app.use(
+
+  "/api",
+
+  testSmsRoute
+
+);
 
 });
