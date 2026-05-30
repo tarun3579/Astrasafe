@@ -1,4 +1,10 @@
 import dotenv from "dotenv";
+dotenv.config();
+console.log("===== ENV TEST =====");
+console.log("TWILIO_ACCOUNT_SID =", process.env.TWILIO_ACCOUNT_SID);
+console.log("TWILIO_AUTH_TOKEN =", process.env.TWILIO_AUTH_TOKEN ? "Loaded" : "Missing");
+console.log("TWILIO_PHONE =", process.env.TWILIO_PHONE);
+console.log("====================");
 
 import http from "http";
 
@@ -11,70 +17,105 @@ import connectDB from "./database/db.js";
 import testSmsRoute from "./routes/testSmsRoute.js";
 import aiRoutes from "./routes/aiRoutes.js";
 
-dotenv.config();
+/* DATABASE */
 
 connectDB();
 
-/* SERVER */
+/* ROUTES */
+
+app.use("/api", testSmsRoute);
+app.use("/api", aiRoutes);
+
+/* HTTP SERVER */
 
 const server =
   http.createServer(app);
 
-/* SOCKET */
+/* SOCKET.IO */
 
 const io = new Server(server, {
 
   cors: {
-    origin: "http://localhost:5173",
+
+    origin:
+      "http://localhost:5173",
+
+    methods: [
+      "GET",
+      "POST",
+    ],
+
   },
 
 });
 
 /* SOCKET CONNECTION */
 
-io.on("connection", (socket) => {
+io.on(
 
-  console.log("User connected");
+  "connection",
 
-  /* LOCATION UPDATE */
+  (socket) => {
 
-  socket.on(
-    "send-location",
-    (data) => {
+    console.log(
+      "User connected"
+    );
 
-      io.emit(
-        "receive-location",
-        data
-      );
+    /* LIVE LOCATION */
 
-    }
-  );
+    socket.on(
 
-  socket.on("disconnect", () => {
+      "send-location",
 
-    console.log("User disconnected");
+      (data) => {
 
-  });
+        io.emit(
 
-});
+          "receive-location",
+
+          data
+
+        );
+
+      }
+
+    );
+
+    socket.on(
+
+      "disconnect",
+
+      () => {
+
+        console.log(
+          "User disconnected"
+        );
+
+      }
+
+    );
+
+  }
+
+);
+
+/* START SERVER */
 
 const PORT =
   process.env.PORT || 5000;
 
-server.listen(PORT, () => {
+server.listen(
 
-  console.log(
-    `Server running on port ${PORT}`
-  );
-  app.use(
+  PORT,
 
-  "/api",
+  () => {
 
-  testSmsRoute
+    console.log(
+
+      `Server running on port ${PORT}`
+
+    );
+
+  }
 
 );
-app.use(
-  "/api",
-  aiRoutes
-);
-});
