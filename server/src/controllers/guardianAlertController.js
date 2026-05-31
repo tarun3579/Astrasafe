@@ -4,6 +4,12 @@ from "../models/GuardianAlert.js";
 import Contact
 from "../models/Contact.js";
 
+import Location
+from "../models/Location.js";
+
+import User
+from "../models/User.js";
+
 import { sendSMS }
 from "../services/smsService.js";
 
@@ -38,6 +44,46 @@ export const createGuardianAlerts =
 
       }
 
+      /* GET USER */
+
+      const user =
+        await User.findById(
+          userId
+        );
+
+      const userName =
+        user?.fullName ||
+        "Unknown User";
+
+      /* GET LATEST LOCATION */
+
+      const latestLocation =
+
+        await Location.findOne({
+
+          user: userId,
+
+        })
+
+        .sort({
+
+          createdAt: -1,
+
+        });
+
+      let mapsLink =
+        "Location unavailable";
+
+      if (
+        latestLocation
+      ) {
+
+        mapsLink =
+
+          `https://maps.google.com/?q=${latestLocation.latitude},${latestLocation.longitude}`;
+
+      }
+
       for (const contact of contacts) {
 
         /* SAVE ALERT */
@@ -65,7 +111,7 @@ export const createGuardianAlerts =
         ) {
 
           formattedPhone =
-            `+91${formattedPhone}`;
+            `+91${contact.phone}`;
 
         }
 
@@ -80,7 +126,15 @@ export const createGuardianAlerts =
 
               formattedPhone,
 
-              "ASTRASAFE SOS ALERT. Immediate assistance required."
+              `ASTRASAFE SOS ALERT
+
+User:
+${userName}
+
+Location:
+${mapsLink}
+
+Immediate assistance required.`
 
             );
 
