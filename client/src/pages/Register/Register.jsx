@@ -1,56 +1,67 @@
 import { useState } from "react";
 import { registerUser } from "../../api/authApi";
-
-import { useAuth } from "../../context/AuthContext";
-
 import { useNavigate } from "react-router-dom";
+
 function Register() {
 
   const [formData, setFormData] = useState({
+
     fullName: "",
     email: "",
     mobile: "",
     password: "",
-  });
-  const { login } = useAuth();
 
-const navigate = useNavigate();
+  });
+
+  const navigate =
+    useNavigate();
 
   function handleChange(event) {
 
-    const { name, value } = event.target;
+    const { name, value } =
+      event.target;
 
     setFormData({
+
       ...formData,
+
       [name]: value,
+
     });
+
   }
 
   async function handleSubmit(event) {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  try {
+    try {
 
-    const data =
-      await registerUser(formData);
+      await registerUser(
+        formData
+      );
 
-    login(data);
+      alert(
+        "Verification email sent. Please check your inbox before logging in."
+      );
 
-    alert("Registration successful");
+      navigate(
+        "/login"
+      );
 
-    navigate("/dashboard");
+    } catch (error) {
 
-  } catch (error) {
+      alert(
 
-    alert(
-      error.response?.data?.message ||
-      "Registration failed"
-    );
+        error.response?.data?.message ||
+
+        "Registration failed"
+
+      );
+
+    }
 
   }
-
-}
 
   return (
 
@@ -103,74 +114,126 @@ const navigate = useNavigate();
       <div className="auth-form-section">
 
         <form
+
           className="modern-auth-form"
+
           onSubmit={handleSubmit}
+
         >
 
-          <h2>Create Account</h2>
+          <h2>
+            Create Account
+          </h2>
 
           <p className="auth-subtitle">
+
             Register for secure protection
+
           </p>
 
           <div className="input-group">
 
-            <label>Full Name</label>
+            <label>
+              Full Name
+            </label>
 
             <input
+
               type="text"
+
               name="fullName"
+
               placeholder="Enter full name"
+
               value={formData.fullName}
+
               onChange={handleChange}
+
+              required
+
             />
 
           </div>
 
           <div className="input-group">
 
-            <label>Email Address</label>
+            <label>
+              Email Address
+            </label>
 
             <input
+
               type="email"
+
               name="email"
+
               placeholder="Enter email"
+
               value={formData.email}
+
               onChange={handleChange}
+
+              required
+
             />
 
           </div>
 
           <div className="input-group">
 
-            <label>Mobile Number</label>
+            <label>
+              Mobile Number
+            </label>
 
             <input
+
               type="text"
+
               name="mobile"
+
               placeholder="Enter mobile number"
+
               value={formData.mobile}
+
               onChange={handleChange}
+
+              required
+
             />
 
           </div>
 
           <div className="input-group">
 
-            <label>Password</label>
+            <label>
+              Password
+            </label>
 
             <input
+
               type="password"
+
               name="password"
+
               placeholder="Create password"
+
               value={formData.password}
+
               onChange={handleChange}
+
+              required
+
             />
 
           </div>
 
-          <button className="auth-btn">
+          <button
+            type="submit"
+            className="auth-btn"
+          >
+
             Register
+
           </button>
 
         </form>
@@ -178,7 +241,9 @@ const navigate = useNavigate();
       </div>
 
     </div>
+
   );
+
 }
 
 export default Register;

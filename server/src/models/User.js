@@ -19,9 +19,19 @@ const userSchema = new mongoose.Schema({
   },
 
   password: {
-    type: String,
-    required: true,
-  },
+  type: String,
+  required: true,
+},
+
+emailVerified: {
+  type: Boolean,
+  default: false,
+},
+
+verificationToken: {
+  type: String,
+  default: null,
+},
 
 }, {
   timestamps: true,

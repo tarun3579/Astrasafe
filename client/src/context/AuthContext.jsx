@@ -1,56 +1,128 @@
-import {createContext,useContext, useState,} from "react";
-import { useNavigate } from "react-router-dom";
-const AuthContext = createContext();
+import {
+  createContext,
+  useContext,
+  useState,
+} from "react";
 
-export const AuthProvider = ({ children }) => {
+const AuthContext =
+  createContext();
 
-  const [user, setUser] = useState(
-    JSON.parse(localStorage.getItem("user")) || null
-  );
+export const AuthProvider =
+  ({ children }) => {
 
-  /* LOGIN */
+    let storedUser = null;
 
-  const login = (data) => {
+    try {
 
-    localStorage.setItem(
-      "token",
-      data.token
+      const userData =
+        localStorage.getItem(
+          "user"
+        );
+
+      storedUser =
+        userData &&
+        userData !== "undefined"
+
+          ? JSON.parse(
+              userData
+            )
+
+          : null;
+
+    } catch (error) {
+
+      console.log(
+        "Invalid user data in localStorage"
+      );
+
+      localStorage.removeItem(
+        "user"
+      );
+
+      storedUser = null;
+
+    }
+
+    const [user, setUser] =
+      useState(
+        storedUser
+      );
+
+    /* LOGIN */
+
+    const login =
+      (data) => {
+
+        localStorage.setItem(
+
+          "token",
+
+          data.token
+
+        );
+
+        localStorage.setItem(
+
+          "user",
+
+          JSON.stringify(
+            data.user
+          )
+
+        );
+
+        setUser(
+          data.user
+        );
+
+      };
+
+    /* LOGOUT */
+
+    const logout =
+      () => {
+
+        localStorage.removeItem(
+          "token"
+        );
+
+        localStorage.removeItem(
+          "user"
+        );
+
+        setUser(null);
+
+      };
+
+    return (
+
+      <AuthContext.Provider
+
+        value={{
+
+          user,
+
+          login,
+
+          logout,
+
+        }}
+
+      >
+
+        {children}
+
+      </AuthContext.Provider>
+
     );
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(data.user)
+  };
+
+export const useAuth =
+  () => {
+
+    return useContext(
+      AuthContext
     );
 
-    setUser(data.user);
   };
-
-  /* LOGOUT */
-
-  const logout = () => {
-
-    localStorage.removeItem("token");
-
-    localStorage.removeItem("user");
-
-    setUser(null);
-  };
-
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        login,
-        logout,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
-};
-
-/* CUSTOM HOOK */
-
-export const useAuth = () => {
-  return useContext(AuthContext);
-};
