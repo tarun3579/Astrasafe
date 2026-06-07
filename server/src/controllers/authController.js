@@ -46,23 +46,27 @@ export const registerUser =
 
       /* CHECK EXISTING USER */
 
-      const existingUser =
-        await User.findOne({
+     console.log("REGISTER REQUEST:", req.body);
 
-          email,
+const existingUser =
+  await User.findOne({
+    email,
+  });
 
-        });
+console.log("EMAIL RECEIVED:", email);
 
-      if (existingUser) {
+console.log(
+  "EXISTING USER:",
+  existingUser
+);
 
-        return res.status(400).json({
+if (existingUser) {
 
-          message:
-            "User already exists",
+  return res.status(400).json({
+    message: "User already exists",
+  });
 
-        });
-
-      }
+}
 
       /* HASH PASSWORD */
 
