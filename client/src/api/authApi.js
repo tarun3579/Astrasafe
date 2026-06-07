@@ -1,51 +1,140 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5000/api",
+
+  baseURL:
+    "http://localhost:5000/api",
+
 });
 
 /* ADD TOKEN */
 
-API.interceptors.request.use((req) => {
+API.interceptors.request.use(
 
-  const token =
-    localStorage.getItem("token");
+  (req) => {
 
-  if (token) {
+    const token =
+      localStorage.getItem(
+        "token"
+      );
 
-    req.headers.Authorization =
-      `Bearer ${token}`;
+    if (token) {
+
+      req.headers.Authorization =
+        `Bearer ${token}`;
+
+    }
+
+    return req;
+
   }
 
-  return req;
-});
+);
 
 /* REGISTER */
 
-export const registerUser = async (userData) => {
+export const registerUser =
+  async (userData) => {
 
-  const response =
-    await API.post("/auth/register", userData);
+    const response =
+      await API.post(
 
-  return response.data;
-};
+        "/auth/register",
+
+        userData
+
+      );
+
+    return response.data;
+
+  };
 
 /* LOGIN */
 
-export const loginUser = async (userData) => {
+export const loginUser =
+  async (userData) => {
 
-  const response =
-    await API.post("/auth/login", userData);
+    const response =
+      await API.post(
 
-  return response.data;
-};
+        "/auth/login",
+
+        userData
+
+      );
+
+    return response.data;
+
+  };
 
 /* PROFILE */
 
-export const getProfile = async () => {
+export const getProfile =
+  async () => {
 
-  const response =
-    await API.get("/users/profile");
+    const response =
+      await API.get(
 
-  return response.data;
-};
+        "/users/profile"
+
+      );
+
+    return response.data;
+
+  };
+
+/* SEND OTP */
+
+export const sendMobileOTP =
+  async (mobile) => {
+
+    const response =
+      await API.post(
+
+        "/otp/send",
+
+        {
+
+          mobile,
+
+        }
+
+      );
+
+    return response.data;
+
+  };
+
+/* VERIFY OTP */
+
+export const verifyMobileOTP =
+  async (
+
+    userId,
+
+    mobile,
+
+    code
+
+  ) => {
+
+    const response =
+      await API.post(
+
+        "/otp/verify",
+
+        {
+
+          userId,
+
+          mobile,
+
+          code,
+
+        }
+
+      );
+
+    return response.data;
+
+  };

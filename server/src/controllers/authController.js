@@ -19,7 +19,9 @@ const generateToken = (id) => {
     process.env.JWT_SECRET,
 
     {
+
       expiresIn: "7d",
+
     }
 
   );
@@ -42,7 +44,7 @@ export const registerUser =
 
       } = req.body;
 
-      /* CHECK USER */
+      /* CHECK EXISTING USER */
 
       const existingUser =
         await User.findOne({
@@ -73,31 +75,33 @@ export const registerUser =
 
         );
 
-      /* CREATE VERIFICATION TOKEN */
+      /* VERIFICATION TOKEN */
 
       const verificationToken =
         uuidv4();
 
       /* CREATE USER */
 
-      const user =
-        await User.create({
+      await User.create({
 
-          fullName,
+        fullName,
 
-          email,
+        email,
 
-          mobile,
+        mobile,
 
-          password:
-            hashedPassword,
+        password:
+          hashedPassword,
 
-          emailVerified:
-            false,
+        emailVerified:
+          false,
 
-          verificationToken,
+        mobileVerified:
+          false,
 
-        });
+        verificationToken,
+
+      });
 
       /* EMAIL LINK */
 
@@ -169,16 +173,36 @@ export const loginUser =
 
       }
 
-      /* EMAIL VERIFICATION CHECK */
+      /* EMAIL VERIFICATION */
 
-      if (
-        !user.emailVerified
-      ) {
+      if (!user.emailVerified) {
 
         return res.status(401).json({
 
           message:
             "Please verify your email before logging in.",
+
+        });
+
+      }
+
+      /* MOBILE VERIFICATION */
+
+      if (!user.mobileVerified) {
+
+        return res.status(403).json({
+
+          message:
+            "Mobile verification required",
+
+          mobileVerificationRequired:
+            true,
+
+          userId:
+            user._id,
+
+          mobile:
+            user.mobile,
 
         });
 
@@ -296,7 +320,7 @@ export const verifyEmail =
         </h2>
 
         <p>
-          You may now login to AstraSafe.
+          You may now return to AstraSafe and login.
         </p>
         `
 

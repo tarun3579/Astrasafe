@@ -1,53 +1,121 @@
 import { useState } from "react";
-import { loginUser } from "../../api/authApi";
 
-import { useAuth } from "../../context/AuthContext";
+import { loginUser }
+from "../../api/authApi";
 
-import { useNavigate } from "react-router-dom";
+import { useAuth }
+from "../../context/AuthContext";
+
+import {
+  useNavigate,
+} from "react-router-dom";
+
 function Login() {
 
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-const { login } = useAuth();
+  const [formData, setFormData] =
+    useState({
 
-const navigate = useNavigate();
+      email: "",
+      password: "",
+
+    });
+
+  const { login } =
+    useAuth();
+
+  const navigate =
+    useNavigate();
+
   function handleChange(event) {
 
-    const { name, value } = event.target;
+    const {
+
+      name,
+
+      value,
+
+    } = event.target;
 
     setFormData({
+
       ...formData,
+
       [name]: value,
+
     });
+
   }
 
   async function handleSubmit(event) {
 
-  event.preventDefault();
+    event.preventDefault();
 
-  try {
+    try {
 
-    const data =
-      await loginUser(formData);
+      const data =
+        await loginUser(
+          formData
+        );
 
-    login(data);
+      login(data);
 
-    alert("Login successful");
+      alert(
+        "Login successful"
+      );
 
-    navigate("/dashboard");
+      navigate(
+        "/dashboard"
+      );
 
-  } catch (error) {
+    } catch (error) {
 
-    alert(
-      error.response?.data?.message ||
-      "Login failed"
-    );
+      if (
+
+        error.response?.data
+          ?.mobileVerificationRequired
+
+      ) {
+
+        navigate(
+
+          "/verify-mobile",
+
+          {
+
+            state: {
+
+              userId:
+                error.response
+                  .data
+                  .userId,
+
+              mobile:
+                error.response
+                  .data
+                  .mobile,
+
+            },
+
+          }
+
+        );
+
+        return;
+
+      }
+
+      alert(
+
+        error.response?.data
+          ?.message ||
+
+        "Login failed"
+
+      );
+
+    }
 
   }
-
-}
 
   return (
 
@@ -60,33 +128,48 @@ const navigate = useNavigate();
         <div className="auth-left-content">
 
           <h1>
-            Astra<span>Safe</span>
+
+            Astra
+            <span>
+              Safe
+            </span>
+
           </h1>
 
           <h2>
+
             Smart AI Protection System
+
           </h2>
 
           <p>
+
             Empowering communities with
             real-time intelligence,
             instant alerts,
             and AI-driven protection
             for a safer tomorrow.
+
           </p>
 
           <div className="auth-features">
 
             <div className="feature-item">
+
               Real-Time Protection
+
             </div>
 
             <div className="feature-item">
+
               Instant Alerts
+
             </div>
 
             <div className="feature-item">
+
               AI Threat Detection
+
             </div>
 
           </div>
@@ -100,46 +183,91 @@ const navigate = useNavigate();
       <div className="auth-form-section">
 
         <form
+
           className="modern-auth-form"
-          onSubmit={handleSubmit}
+
+          onSubmit={
+            handleSubmit
+          }
+
         >
 
-          <h2>Secure Login</h2>
+          <h2>
+            Secure Login
+          </h2>
 
           <p className="auth-subtitle">
+
             Access your safety dashboard
+
           </p>
 
           <div className="input-group">
 
-            <label>Email Address</label>
+            <label>
+              Email Address
+            </label>
 
             <input
+
               type="email"
+
               name="email"
+
               placeholder="Enter email"
-              value={formData.email}
-              onChange={handleChange}
+
+              value={
+                formData.email
+              }
+
+              onChange={
+                handleChange
+              }
+
+              required
+
             />
 
           </div>
 
           <div className="input-group">
 
-            <label>Password</label>
+            <label>
+              Password
+            </label>
 
             <input
+
               type="password"
+
               name="password"
+
               placeholder="Enter password"
-              value={formData.password}
-              onChange={handleChange}
+
+              value={
+                formData.password
+              }
+
+              onChange={
+                handleChange
+              }
+
+              required
+
             />
 
           </div>
 
-          <button className="auth-btn">
+          <button
+
+            type="submit"
+
+            className="auth-btn"
+
+          >
+
             Login
+
           </button>
 
         </form>
@@ -147,7 +275,9 @@ const navigate = useNavigate();
       </div>
 
     </div>
+
   );
+
 }
 
 export default Login;

@@ -11,6 +11,7 @@ import JourneyHistory from "../pages/JourneyHistory/JourneyHistory";
 import Notifications from "../pages/Notifications/Notifications";
 import GuardianAlerts from "../pages/GuardianAlerts/GuardianAlerts";
 import Incidents from "../pages/Incidents/Incidents";
+import VerifyMobile from "../pages/VerifyMobile/VerifyMobile";
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -21,6 +22,10 @@ function AppRoutes() {
           <Route path="/login" element={<Login />} />
 
           <Route path="/register" element={<Register />} />
+          <Route
+            path="/verify-mobile"
+            element={<VerifyMobile />}
+          />
 
           <Route
             path="/dashboard"
