@@ -1,5 +1,14 @@
 import axios from "axios";
 
+/* DEBUG */
+
+console.log(
+  "API URL =",
+  import.meta.env.VITE_API_URL
+);
+
+/* AXIOS INSTANCE */
+
 const API = axios.create({
 
   baseURL:
@@ -83,7 +92,7 @@ export const getProfile =
 
   };
 
-/* SEND OTP */
+/* SEND MOBILE OTP */
 
 export const sendMobileOTP =
   async (mobile) => {
@@ -105,7 +114,7 @@ export const sendMobileOTP =
 
   };
 
-/* VERIFY OTP */
+/* VERIFY MOBILE OTP */
 
 export const verifyMobileOTP =
   async (
@@ -138,3 +147,5 @@ export const verifyMobileOTP =
     return response.data;
 
   };
+
+export default API;
