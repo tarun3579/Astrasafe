@@ -34,19 +34,14 @@ const server =
 /* SOCKET.IO */
 
 const io = new Server(server, {
-
   cors: {
-
-    origin:
+    origin: [
       "http://localhost:5173",
-
-    methods: [
-      "GET",
-      "POST",
+      "https://astrasafe-lime.vercel.app",
     ],
-
+    methods: ["GET", "POST"],
+    credentials: true,
   },
-
 });
 
 /* SOCKET CONNECTION */
