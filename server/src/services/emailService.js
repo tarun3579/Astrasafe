@@ -4,7 +4,6 @@ import dotenv from "dotenv";
 dotenv.config();
 
 console.log("EMAIL_USER =", process.env.EMAIL_USER);
-
 console.log(
   "EMAIL_PASS =",
   process.env.EMAIL_PASS ? "Loaded" : "Missing"
@@ -12,7 +11,11 @@ console.log(
 
 const transporter = nodemailer.createTransport({
 
-  service: "gmail",
+  host: "smtp.gmail.com",
+
+  port: 465,
+
+  secure: true,
 
   auth: {
 
@@ -21,6 +24,12 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
 
   },
+
+  connectionTimeout: 10000,
+
+  greetingTimeout: 10000,
+
+  socketTimeout: 10000,
 
 });
 
@@ -35,53 +44,54 @@ export const sendVerificationEmail = async (
   try {
 
     console.log("=================================");
-    console.log("VERIFYING SMTP CONNECTION...");
-
-    await transporter.verify();
-
-    console.log("SMTP CONNECTION SUCCESS");
-
     console.log("SENDING EMAIL TO:", email);
 
-    const info = await transporter.sendMail({
+    const info =
+      await transporter.sendMail({
 
-      from: `"AstraSafe" <${process.env.EMAIL_USER}>`,
+        from:
+          `"AstraSafe" <${process.env.EMAIL_USER}>`,
 
-      to: email,
+        to: email,
 
-      subject: "Verify Your AstraSafe Account",
+        subject:
+          "Verify Your AstraSafe Account",
 
-      html: `
-        <h2>Welcome to AstraSafe</h2>
+        html: `
 
-        <p>Please verify your email by clicking below.</p>
+          <h2>Welcome to AstraSafe</h2>
 
-        <a
-          href="${verificationLink}"
-          style="
-            background:#2563eb;
-            color:white;
-            padding:12px 20px;
-            border-radius:6px;
-            text-decoration:none;
-            display:inline-block;
-          "
-        >
-          Verify Email
-        </a>
+          <p>
+            Please verify your email.
+          </p>
 
-        <br><br>
+          <a
+            href="${verificationLink}"
+            style="
+              background:#2563eb;
+              color:white;
+              padding:12px 20px;
+              text-decoration:none;
+              border-radius:6px;
+              display:inline-block;
+            "
+          >
+            Verify Email
+          </a>
 
-        <small>
-          If you did not create this account,
-          ignore this email.
-        </small>
-      `,
+        `,
 
-    });
+      });
 
-    console.log("EMAIL SENT SUCCESSFULLY");
-    console.log("MESSAGE ID:", info.messageId);
+    console.log(
+      "EMAIL SENT SUCCESSFULLY"
+    );
+
+    console.log(
+      "MESSAGE ID:",
+      info.messageId
+    );
+
     console.log("=================================");
 
     return info;
@@ -89,7 +99,7 @@ export const sendVerificationEmail = async (
   } catch (error) {
 
     console.error("=================================");
-    console.error("EMAIL FAILED");
+    console.error("EMAIL ERROR");
     console.error(error);
     console.error("=================================");
 

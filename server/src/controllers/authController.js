@@ -8,7 +8,7 @@ import {
   sendVerificationEmail,
 } from "../services/emailService.js";
 
-/* GENERATE TOKEN */
+/* GENERATE JWT */
 
 const generateToken = (id) => {
 
@@ -30,351 +30,340 @@ const generateToken = (id) => {
 
 /* REGISTER */
 
-export const registerUser =
-  async (req, res) => {
+export const registerUser = async (req, res) => {
 
-    try {
+  try {
 
-      const {
+    const {
 
-        fullName,
-        email,
-        mobile,
-        password,
+      fullName,
+      email,
+      mobile,
+      password,
 
-      } = req.body;
+    } = req.body;
 
-      console.log("=================================");
-      console.log("REGISTER REQUEST:", req.body);
+    console.log("=================================");
+    console.log("REGISTER REQUEST:", req.body);
 
-      /* CHECK EXISTING USER */
+    const normalizedEmail =
+      email.trim().toLowerCase();
 
-      const existingUser =
-        await User.findOne({
+    /* CHECK USER */
 
-          email:
-            email.trim().toLowerCase(),
+    const existingUser =
+      await User.findOne({
 
-        });
-
-      console.log(
-        "EMAIL RECEIVED:",
-        email
-      );
-
-      console.log(
-        "EXISTING USER:",
-        existingUser
-      );
-
-      if (existingUser) {
-
-        console.log(
-          "USER ALREADY EXISTS -> RETURNING 400"
-        );
-
-        return res.status(400).json({
-
-          message:
-            "User already exists",
-
-        });
-
-      }
-
-      /* HASH PASSWORD */
-
-      const hashedPassword =
-        await bcrypt.hash(
-
-          password,
-
-          10
-
-        );
-
-      /* CREATE TOKEN */
-
-      const verificationToken =
-        uuidv4();
-
-      /* CREATE USER */
-
-      const user =
-        await User.create({
-
-          fullName,
-
-          email:
-            email.trim().toLowerCase(),
-
-          mobile,
-
-          password:
-            hashedPassword,
-
-          emailVerified:
-            false,
-
-          mobileVerified:
-            false,
-
-          verificationToken,
-
-        });
-
-      console.log(
-        "USER CREATED:",
-        user.email
-      );
-
-      /* VERIFICATION LINK */
-
-      const verificationLink =
-
-        `https://astrasafe-api.onrender.com/api/auth/verify-email/${verificationToken}`;
-
-      console.log(
-        "VERIFICATION LINK:",
-        verificationLink
-      );
-
-      console.log(
-        "SENDING EMAIL..."
-      );
-
-      /* SEND EMAIL */
-
-      await sendVerificationEmail(
-
-        email,
-
-        verificationLink
-
-      );
-
-      console.log(
-        "EMAIL SENT SUCCESSFULLY"
-      );
-
-      console.log(
-        "SENDING SUCCESS RESPONSE"
-      );
-
-      res.status(201).json({
-
-        message:
-          "Registration successful. Please verify your email.",
+        email:
+          normalizedEmail,
 
       });
 
-    } catch (error) {
+    console.log(
+      "EMAIL RECEIVED:",
+      normalizedEmail
+    );
+
+    console.log(
+      "EXISTING USER:",
+      existingUser
+    );
+
+    if (existingUser) {
 
       console.log(
-        "================================="
+        "USER ALREADY EXISTS"
       );
 
-      console.error(
-        "REGISTER ERROR:"
-      );
-
-      console.error(error);
-
-      console.log(
-        "================================="
-      );
-
-      res.status(500).json({
+      return res.status(400).json({
 
         message:
-          error.message,
+          "User already exists",
 
       });
 
     }
 
-  };
+    /* HASH PASSWORD */
+
+    const hashedPassword =
+      await bcrypt.hash(
+
+        password,
+
+        10
+
+      );
+
+    /* CREATE TOKEN */
+
+    const verificationToken =
+      uuidv4();
+
+    /* SAVE USER */
+
+    const user =
+      await User.create({
+
+        fullName,
+
+        email:
+          normalizedEmail,
+
+        mobile,
+
+        password:
+          hashedPassword,
+
+        emailVerified:
+          false,
+
+        mobileVerified:
+          false,
+
+        verificationToken,
+
+      });
+
+    console.log(
+      "USER CREATED:",
+      user.email
+    );
+
+    /* EMAIL LINK */
+
+    const verificationLink =
+
+      `https://astrasafe-api.onrender.com/api/auth/verify-email/${verificationToken}`;
+
+    console.log(
+      "VERIFICATION LINK:",
+      verificationLink
+    );
+
+    console.log(
+      "CALLING EMAIL SERVICE..."
+    );
+
+    await sendVerificationEmail(
+
+      normalizedEmail,
+
+      verificationLink
+
+    );
+
+    console.log(
+      "EMAIL SERVICE FINISHED"
+    );
+
+    return res.status(201).json({
+
+      success: true,
+
+      message:
+        "Registration successful. Please verify your email.",
+
+    });
+
+  } catch (error) {
+
+    console.error("=================================");
+    console.error("REGISTER ERROR");
+    console.error(error);
+    console.error("=================================");
+
+    return res.status(500).json({
+
+      success: false,
+
+      message:
+        error.message,
+
+    });
+
+  }
+
+};
 
 /* LOGIN */
 
-export const loginUser =
-  async (req, res) => {
+export const loginUser = async (req, res) => {
 
-    try {
+  try {
 
-      const {
+    const {
 
-        email,
-        password,
+      email,
+      password,
 
-      } = req.body;
+    } = req.body;
 
-      const user =
-        await User.findOne({
+    const user =
+      await User.findOne({
 
-          email:
-            email.trim().toLowerCase(),
-
-        });
-
-      if (!user) {
-
-        return res.status(400).json({
-
-          message:
-            "Invalid credentials",
-
-        });
-
-      }
-
-      if (!user.emailVerified) {
-
-        return res.status(401).json({
-
-          message:
-            "Please verify your email before logging in.",
-
-        });
-
-      }
-
-      if (!user.mobileVerified) {
-
-        return res.status(403).json({
-
-          message:
-            "Mobile verification required",
-
-          mobileVerificationRequired:
-            true,
-
-          userId:
-            user._id,
-
-          mobile:
-            user.mobile,
-
-        });
-
-      }
-
-      const isMatch =
-        await bcrypt.compare(
-
-          password,
-
-          user.password
-
-        );
-
-      if (!isMatch) {
-
-        return res.status(400).json({
-
-          message:
-            "Invalid credentials",
-
-        });
-
-      }
-
-      const token =
-        generateToken(
-          user._id
-        );
-
-      res.status(200).json({
-
-        message:
-          "Login successful",
-
-        token,
-
-        user: {
-
-          id:
-            user._id,
-
-          fullName:
-            user.fullName,
-
-          email:
-            user.email,
-
-        },
+        email:
+          email.trim().toLowerCase(),
 
       });
 
-    } catch (error) {
+    if (!user) {
 
-      console.error(error);
-
-      res.status(500).json({
+      return res.status(400).json({
 
         message:
-          error.message,
+          "Invalid credentials",
 
       });
 
     }
 
-  };
+    if (!user.emailVerified) {
+
+      return res.status(401).json({
+
+        message:
+          "Please verify your email before logging in.",
+
+      });
+
+    }
+
+    if (!user.mobileVerified) {
+
+      return res.status(403).json({
+
+        message:
+          "Mobile verification required",
+
+        mobileVerificationRequired:
+          true,
+
+        userId:
+          user._id,
+
+        mobile:
+          user.mobile,
+
+      });
+
+    }
+
+    const isMatch =
+      await bcrypt.compare(
+
+        password,
+
+        user.password
+
+      );
+
+    if (!isMatch) {
+
+      return res.status(400).json({
+
+        message:
+          "Invalid credentials",
+
+      });
+
+    }
+
+    const token =
+      generateToken(
+        user._id
+      );
+
+    res.status(200).json({
+
+      message:
+        "Login successful",
+
+      token,
+
+      user: {
+
+        id:
+          user._id,
+
+        fullName:
+          user.fullName,
+
+        email:
+          user.email,
+
+      },
+
+    });
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).json({
+
+      message:
+        error.message,
+
+    });
+
+  }
+
+};
 
 /* VERIFY EMAIL */
 
-export const verifyEmail =
-  async (req, res) => {
+export const verifyEmail = async (req, res) => {
 
-    try {
+  try {
 
-      const { token } =
-        req.params;
+    const { token } =
+      req.params;
 
-      const user =
-        await User.findOne({
+    const user =
+      await User.findOne({
 
-          verificationToken:
-            token,
+        verificationToken:
+          token,
 
-        });
+      });
 
-      if (!user) {
+    if (!user) {
 
-        return res.status(400).send(`
+      return res.status(400).send(`
 
-          <h2>Invalid verification link</h2>
-
-        `);
-
-      }
-
-      user.emailVerified =
-        true;
-
-      user.verificationToken =
-        null;
-
-      await user.save();
-
-      res.send(`
-
-        <h2>Email verified successfully.</h2>
-
-        <p>You may now return to AstraSafe and login.</p>
-
-      `);
-
-    } catch (error) {
-
-      console.error(error);
-
-      res.status(500).send(`
-
-        <h2>Verification failed.</h2>
+        <h2>Invalid verification link</h2>
 
       `);
 
     }
 
-  };
+    user.emailVerified =
+      true;
+
+    user.verificationToken =
+      null;
+
+    await user.save();
+
+    res.send(`
+
+      <h2>Email verified successfully.</h2>
+
+      <p>You may now return to AstraSafe and login.</p>
+
+    `);
+
+  } catch (error) {
+
+    console.error(error);
+
+    res.status(500).send(`
+
+      <h2>Verification failed.</h2>
+
+    `);
+
+  }
+
+};
