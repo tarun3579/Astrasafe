@@ -44,29 +44,43 @@ export const registerUser =
 
       } = req.body;
 
+      console.log("=================================");
+      console.log("REGISTER REQUEST:", req.body);
+
       /* CHECK EXISTING USER */
 
-     console.log("REGISTER REQUEST:", req.body);
+      const existingUser =
+        await User.findOne({
 
-const existingUser =
-  await User.findOne({
-    email,
-  });
+          email:
+            email.trim().toLowerCase(),
 
-console.log("EMAIL RECEIVED:", email);
+        });
 
-console.log(
-  "EXISTING USER:",
-  existingUser
-);
+      console.log(
+        "EMAIL RECEIVED:",
+        email
+      );
 
-if (existingUser) {
+      console.log(
+        "EXISTING USER:",
+        existingUser
+      );
 
-  return res.status(400).json({
-    message: "User already exists",
-  });
+      if (existingUser) {
 
-}
+        console.log(
+          "USER ALREADY EXISTS -> RETURNING 400"
+        );
+
+        return res.status(400).json({
+
+          message:
+            "User already exists",
+
+        });
+
+      }
 
       /* HASH PASSWORD */
 
@@ -79,39 +93,55 @@ if (existingUser) {
 
         );
 
-      /* VERIFICATION TOKEN */
+      /* CREATE TOKEN */
 
       const verificationToken =
         uuidv4();
 
       /* CREATE USER */
 
-      await User.create({
+      const user =
+        await User.create({
 
-        fullName,
+          fullName,
 
-        email,
+          email:
+            email.trim().toLowerCase(),
 
-        mobile,
+          mobile,
 
-        password:
-          hashedPassword,
+          password:
+            hashedPassword,
 
-        emailVerified:
-          false,
+          emailVerified:
+            false,
 
-        mobileVerified:
-          false,
+          mobileVerified:
+            false,
 
-        verificationToken,
+          verificationToken,
 
-      });
+        });
 
-      /* EMAIL LINK */
+      console.log(
+        "USER CREATED:",
+        user.email
+      );
+
+      /* VERIFICATION LINK */
 
       const verificationLink =
 
-        `http://localhost:5000/api/auth/verify-email/${verificationToken}`;
+        `https://astrasafe-api.onrender.com/api/auth/verify-email/${verificationToken}`;
+
+      console.log(
+        "VERIFICATION LINK:",
+        verificationLink
+      );
+
+      console.log(
+        "SENDING EMAIL..."
+      );
 
       /* SEND EMAIL */
 
@@ -123,6 +153,14 @@ if (existingUser) {
 
       );
 
+      console.log(
+        "EMAIL SENT SUCCESSFULLY"
+      );
+
+      console.log(
+        "SENDING SUCCESS RESPONSE"
+      );
+
       res.status(201).json({
 
         message:
@@ -131,6 +169,20 @@ if (existingUser) {
       });
 
     } catch (error) {
+
+      console.log(
+        "================================="
+      );
+
+      console.error(
+        "REGISTER ERROR:"
+      );
+
+      console.error(error);
+
+      console.log(
+        "================================="
+      );
 
       res.status(500).json({
 
@@ -157,12 +209,11 @@ export const loginUser =
 
       } = req.body;
 
-      /* FIND USER */
-
       const user =
         await User.findOne({
 
-          email,
+          email:
+            email.trim().toLowerCase(),
 
         });
 
@@ -177,8 +228,6 @@ export const loginUser =
 
       }
 
-      /* EMAIL VERIFICATION */
-
       if (!user.emailVerified) {
 
         return res.status(401).json({
@@ -189,8 +238,6 @@ export const loginUser =
         });
 
       }
-
-      /* MOBILE VERIFICATION */
 
       if (!user.mobileVerified) {
 
@@ -212,8 +259,6 @@ export const loginUser =
 
       }
 
-      /* PASSWORD CHECK */
-
       const isMatch =
         await bcrypt.compare(
 
@@ -233,8 +278,6 @@ export const loginUser =
         });
 
       }
-
-      /* JWT TOKEN */
 
       const token =
         generateToken(
@@ -264,6 +307,8 @@ export const loginUser =
       });
 
     } catch (error) {
+
+      console.error(error);
 
       res.status(500).json({
 
@@ -296,15 +341,11 @@ export const verifyEmail =
 
       if (!user) {
 
-        return res.status(400).send(
+        return res.status(400).send(`
 
-          `
-          <h2>
-            Invalid verification link
-          </h2>
-          `
+          <h2>Invalid verification link</h2>
 
-        );
+        `);
 
       }
 
@@ -316,31 +357,23 @@ export const verifyEmail =
 
       await user.save();
 
-      res.send(
+      res.send(`
 
-        `
-        <h2>
-          Email verified successfully.
-        </h2>
+        <h2>Email verified successfully.</h2>
 
-        <p>
-          You may now return to AstraSafe and login.
-        </p>
-        `
+        <p>You may now return to AstraSafe and login.</p>
 
-      );
+      `);
 
     } catch (error) {
 
-      res.status(500).send(
+      console.error(error);
 
-        `
-        <h2>
-          Verification failed.
-        </h2>
-        `
+      res.status(500).send(`
 
-      );
+        <h2>Verification failed.</h2>
+
+      `);
 
     }
 
