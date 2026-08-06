@@ -1,68 +1,48 @@
-import nodemailer from "nodemailer";
-import dotenv from "dotenv";
+import Brevo from "@getbrevo/brevo";
 
-dotenv.config();
+const apiInstance = new Brevo.TransactionalEmailsApi();
 
-console.log("EMAIL_USER =", process.env.EMAIL_USER);
-console.log(
-  "EMAIL_PASS =",
-  process.env.EMAIL_PASS ? "Loaded" : "Missing"
+apiInstance.setApiKey(
+  Brevo.TransactionalEmailsApiApiKeys.apiKey,
+  process.env.BREVO_API_KEY
 );
 
-const transporter = nodemailer.createTransport({
-
-  host: "smtp.gmail.com",
-
-  port: 465,
-
-  secure: true,
-
-  auth: {
-
-    user: process.env.EMAIL_USER,
-
-    pass: process.env.EMAIL_PASS,
-
-  },
-
-  connectionTimeout: 10000,
-
-  greetingTimeout: 10000,
-
-  socketTimeout: 10000,
-
-});
-
 export const sendVerificationEmail = async (
-
   email,
-
   verificationLink
-
 ) => {
 
   try {
 
     console.log("=================================");
-    console.log("SENDING EMAIL TO:", email);
+    console.log("Sending email via Brevo API...");
+    console.log("Recipient:", email);
 
-    const info =
-      await transporter.sendMail({
+    const result =
+      await apiInstance.sendTransacEmail({
 
-        from:
-          `"AstraSafe" <${process.env.EMAIL_USER}>`,
+        sender: {
+          name: "AstraSafe",
+          email: "agrawalt607@gmail.com",
+        },
 
-        to: email,
+        to: [
+          {
+            email,
+          },
+        ],
 
-        subject:
-          "Verify Your AstraSafe Account",
+        subject: "Verify Your AstraSafe Account",
 
-        html: `
-
+        htmlContent: `
           <h2>Welcome to AstraSafe</h2>
 
           <p>
-            Please verify your email.
+            Thank you for registering.
+          </p>
+
+          <p>
+            Click the button below to verify your email.
           </p>
 
           <a
@@ -71,40 +51,34 @@ export const sendVerificationEmail = async (
               background:#2563eb;
               color:white;
               padding:12px 20px;
-              text-decoration:none;
               border-radius:6px;
+              text-decoration:none;
               display:inline-block;
             "
           >
             Verify Email
           </a>
-
         `,
-
       });
 
-    console.log(
-      "EMAIL SENT SUCCESSFULLY"
-    );
+    console.log("EMAIL SENT SUCCESSFULLY");
+    console.log(result);
 
-    console.log(
-      "MESSAGE ID:",
-      info.messageId
-    );
-
-    console.log("=================================");
-
-    return info;
+    return result;
 
   } catch (error) {
 
-    console.error("=================================");
-    console.error("EMAIL ERROR");
-    console.error(error);
-    console.error("=================================");
+    console.log("=================================");
+    console.error("BREVO EMAIL ERROR");
+
+    if (error.response?.body) {
+      console.error(error.response.body);
+    } else {
+      console.error(error);
+    }
+
+    console.log("=================================");
 
     throw error;
-
   }
-
 };
