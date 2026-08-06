@@ -1,4 +1,4 @@
-import Brevo from "@getbrevo/brevo";
+import * as Brevo from "@getbrevo/brevo";
 
 const apiInstance = new Brevo.TransactionalEmailsApi();
 
@@ -11,64 +11,47 @@ export const sendVerificationEmail = async (
   email,
   verificationLink
 ) => {
-
   try {
 
     console.log("=================================");
     console.log("Sending email via Brevo API...");
     console.log("Recipient:", email);
 
-    const result =
-      await apiInstance.sendTransacEmail({
+    const response = await apiInstance.sendTransacEmail({
 
-        sender: {
-          name: "AstraSafe",
-          email: "agrawalt607@gmail.com",
+      sender: {
+        name: "AstraSafe",
+        email: "agrawalt607@gmail.com",
+      },
+
+      to: [
+        {
+          email,
         },
+      ],
 
-        to: [
-          {
-            email,
-          },
-        ],
+      subject: "Verify Your AstraSafe Account",
 
-        subject: "Verify Your AstraSafe Account",
+      htmlContent: `
+        <h2>Welcome to AstraSafe</h2>
 
-        htmlContent: `
-          <h2>Welcome to AstraSafe</h2>
+        <p>Please verify your email by clicking the button below.</p>
 
-          <p>
-            Thank you for registering.
-          </p>
-
-          <p>
-            Click the button below to verify your email.
-          </p>
-
-          <a
-            href="${verificationLink}"
-            style="
-              background:#2563eb;
-              color:white;
-              padding:12px 20px;
-              border-radius:6px;
-              text-decoration:none;
-              display:inline-block;
-            "
-          >
-            Verify Email
-          </a>
-        `,
-      });
+        <a href="${verificationLink}"
+           style="background:#2563eb;color:white;padding:12px 20px;
+                  border-radius:6px;text-decoration:none;">
+          Verify Email
+        </a>
+      `,
+    });
 
     console.log("EMAIL SENT SUCCESSFULLY");
-    console.log(result);
+    console.log(response);
 
-    return result;
+    return response;
 
   } catch (error) {
 
-    console.log("=================================");
     console.error("BREVO EMAIL ERROR");
 
     if (error.response?.body) {
@@ -76,8 +59,6 @@ export const sendVerificationEmail = async (
     } else {
       console.error(error);
     }
-
-    console.log("=================================");
 
     throw error;
   }
